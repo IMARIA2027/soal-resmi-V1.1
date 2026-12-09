@@ -126,12 +126,13 @@
   .pair-table .expression { padding: 0 1.3mm; font-size: 11.5pt; font-weight: 700; white-space: nowrap; }
   .mixed-pairs td { height: 7.1mm; }
   .paper-footer {
-    position: absolute; bottom: 11mm; left: 24.7mm; right: 21mm;
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.85fr); align-items: baseline; gap: 2mm;
+    position: absolute; bottom: 11mm; left: 0; right: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) 43mm minmax(0, 1fr); align-items: baseline; gap: 2mm;
     font-size: 6.8pt; color: #333;
   }
+  .paper-footer span:first-child { text-align: left; padding-left: 18mm; }
   .paper-footer span:nth-child(2) { text-align: center; overflow-wrap: anywhere; }
-  .paper-footer span:last-child { text-align: right; overflow-wrap: anywhere; }
+  .paper-footer span:last-child { text-align: right; padding-right: 12mm; overflow-wrap: anywhere; }
   @page { size: A4 portrait; margin: 0; }
   @media print {
     :root, body { background: white; }
@@ -1653,10 +1654,10 @@ function drawWorksheet({ material, questions }, includeKey) {
   }
 
   const footerStyle = { size: 6.8, bold: false };
-  text("© " + activeYear + " PT IMA GLOBAL LINK", 24.7, 297 - footer - 1, footerStyle);
-  text(eventTitle(), 87, 297 - footer - 1, { ...footerStyle, align: "center", maxWidth: 54 });
+  text("© " + activeYear + " PT IMA GLOBAL LINK", left, 297 - footer - 1, footerStyle);
+  text(eventTitle(), 105, 297 - footer - 1, { ...footerStyle, align: "center", maxWidth: 43 });
   const code = documentCode(material);
-  if (code) text(code, 189, 297 - footer - 1, { ...footerStyle, align: "right", maxWidth: 72 });
+  if (code) text(code, edge, 297 - footer - 1, { ...footerStyle, align: "right", maxWidth: edge - 128.5 });
 
   return commands.join("\n");
 }
