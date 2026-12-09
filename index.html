@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soal Resmi IMARIA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef1f4; color: #1e2933; font: 1rem system-ui, sans-serif; }
+    main { width: min(100% - 36px, 34rem); margin: clamp(2rem, 10vh, 6rem) auto; }
+    h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 7vw, 2.75rem); }
+    .fields { display: flex; flex-wrap: wrap; gap: .75rem; }
+    label { display: grid; gap: .2rem; font-weight: 650; }
+    input, select { min-height: 44px; padding: .4rem; border: 1px solid #bbc4cc; border-radius: .4rem; font: inherit; }
+    #event { width: min(80vw, 16rem); }
+    #year { width: 6rem; }
+    nav ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }
+    nav a { display: block; background: white; border: 1px solid #bbc4cc; border-radius: .5rem; padding: .9rem; color: #154b44; text-decoration: none; font-weight: 650; }
+    nav a:hover { border-color: #1b5e55; background: #f6fbf9; }
+    :focus-visible { outline: 2px solid #1b5e55; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1 id="title">Soal Resmi IMARIA</h1>
+  <div class="fields">
+    <label><span id="event-label">Nama Event</span><input id="event" type="text" maxlength="64" required></label>
+    <label><span id="year-label">Tahun Lomba</span><input id="year" type="number" min="2027" max="9999" required></label>
+    <label><span id="language-label">Bahasa</span><select id="language"><option value="id">Indonesia</option><option value="en">English</option></select></label>
+  </div>
+  <nav aria-label="Pilih kategori"><ul id="categories"></ul></nav>
+</main>
+<script>
+  const initial = new URLSearchParams(location.hash.slice(1));
+  const language = document.querySelector("#language");
+  const eventInput = document.querySelector("#event");
+  const yearInput = document.querySelector("#year");
+  language.value = initial.get("lang") === "en" ? "en" : "id";
+  eventInput.value = initial.get("event") ?? "";
+  yearInput.value = initial.get("year") ?? String(Math.max(2027, new Date().getFullYear()));
+  function refresh() {
+    const en = language.value === "en";
+    const params = new URLSearchParams({ lang: language.value, event: eventInput.value, year: yearInput.value });
+    document.documentElement.lang = en ? "en" : "id";
+    document.title = en ? "IMARIA Official Exam" : "Soal Resmi IMARIA";
+    document.querySelector("#title").textContent = document.title;
+    document.querySelector("#event-label").textContent = en ? "Event Name" : "Nama Event";
+    document.querySelector("#year-label").textContent = en ? "Competition Year" : "Tahun Lomba";
+    document.querySelector("#language-label").textContent = en ? "Language" : "Bahasa";
+    document.querySelector("nav").setAttribute("aria-label", en ? "Choose a category" : "Pilih kategori");
+    document.querySelector("#categories").innerHTML = ["A1","A2","B","C","D","E","F","G"].map(category =>
+      `<li><a href="Generator_Soal_Resmi_IMARIA_Kategori_${category}.html#${params}">${en ? "Category" : "Kategori"} ${category}</a></li>`
+    ).join("");
+  }
+  for (const input of [language, eventInput, yearInput]) input.addEventListener("input", refresh);
+  document.querySelector("#categories").addEventListener("click", event => {
+    if (!event.target.closest("a")) return;
+    const name = eventInput.value.normalize("NFC").trim().replace(/\s+/g, " ");
+    const en = language.value === "en";
+    eventInput.setCustomValidity(!name
+      ? (en ? "Enter the event name first." : "Isi nama event terlebih dahulu.")
+      : !/^[\x20-\x7e\xa1-\xff]{1,64}$/.test(name)
+        ? (en ? "Enter up to 64 printable Latin characters." : "Gunakan maksimal 64 karakter Latin yang dapat dicetak.")
+        : "");
+    if (!eventInput.reportValidity() || !yearInput.reportValidity()) event.preventDefault();
+  });
+  eventInput.addEventListener("input", () => eventInput.setCustomValidity(""));
+  refresh();
+</script>
+</body>
+</html>

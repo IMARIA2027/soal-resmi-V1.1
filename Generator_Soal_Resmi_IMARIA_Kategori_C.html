@@ -1,0 +1,1934 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator Soal Resmi IMARIA Kategori C</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    background: #eef1f4;
+    color: #1e2933;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(calc(100% - 24px), 210mm); margin: 24px auto; }
+  h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 1.9rem); }
+  .meta { margin: 6px 0 14px; color: #475569; }
+  .toolbar { display: grid; gap: 8px; width: min(100%, 460px); }
+  .toolbar-row { display: grid; gap: 8px; }
+  .toolbar-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .material-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .material-picker label { font-size: .875rem; font-weight: 600; }
+  .material-picker select {
+    min-height: 44px; width: min(100%, 260px); padding: 6px 10px;
+    border: 1px solid #bbc4cc; border-radius: 6px; background: white; color: inherit; font: inherit;
+  }
+  .material-picker input {
+    width: 6rem; min-height: 44px; padding: 6px 10px;
+    border: 1px solid #bbc4cc; border-radius: 6px; font: inherit;
+  }
+  #event { width: min(100%, 260px); }
+  .paper-heading h2 { min-width: 0; overflow-wrap: anywhere; }
+  .material-picker input:focus-visible, .material-picker select:focus-visible { outline: 2px solid #1b5e55; outline-offset: 3px; }
+  .toolbar button { min-width: 0; padding-inline: 6px; font-size: .875rem; }
+  button {
+    min-height: 44px; padding: 8px 14px; border: 1px solid #bbc4cc;
+    border-radius: 6px; background: white; color: inherit; cursor: pointer;
+    font: inherit; font-weight: 600;
+  }
+  button:hover { border-color: #1b5e55; }
+  button:focus-visible { outline: 2px solid #1b5e55; outline-offset: 3px; }
+  button:disabled { opacity: .5; cursor: default; }
+  #download-questions { background: #1b5e55; border-color: #1b5e55; color: white; }
+  #status { min-height: 1.25em; margin: 8px 0 14px; font-size: .875rem; }
+  .preview { overflow-x: auto; }
+  .paper {
+    width: 210mm; height: 296.8mm;
+    padding: 12mm 12mm 11mm 18mm;
+    position: relative; background: white; color: black;
+    font-family: Arial, sans-serif;
+  }
+  .paper-heading { display: flex; align-items: center; justify-content: space-between; }
+  .paper-heading h2 { margin: 0; padding-left: 1mm; font-size: 13pt; }
+  .paper-heading img { display: block; width: auto; height: auto; max-width: 22mm; max-height: 5.7mm; flex-shrink: 0; }
+  .paper-meta {
+    display: grid; grid-template-columns: 17fr 12fr; gap: 5mm;
+    margin: 17mm 0 1.2mm; font-size: 8.5pt; font-weight: 700;
+  }
+  .meta-box { display: grid; border: .4mm solid black; }
+  .meta-box.subject { grid-template-columns: 5fr 1fr 2.5fr; }
+  .meta-box.subject.extra { grid-template-columns: 6fr 2.5fr; }
+  .meta-box.category { grid-template-columns: 1fr 1fr; }
+  .meta-box span { display: grid; place-items: center; min-height: 6.4mm; }
+  .meta-box span + span { border-left: .2mm solid #777; }
+  .vertical-group + .vertical-group { margin-top: 3.4mm; }
+  .vertical-table {
+    width: 100%; table-layout: fixed; border-spacing: 0; font-variant-numeric: tabular-nums;
+  }
+  th, td { padding: 0; }
+  .gutter { width: 0; }
+  .question-columns { width: 10%; }
+  .vertical-table thead th { height: 5mm; font-size: 9pt; }
+  .vertical-table tbody th { position: relative; font-size: 7.5pt; font-weight: 400; }
+  .row-number { position: absolute; right: 1.3mm; top: 50%; transform: translateY(-50%); }
+  .vertical-table tbody td { border-right: .25mm solid black; }
+  .vertical-table tbody td:first-of-type { border-left: .25mm solid black; }
+  .vertical-table tbody tr:first-child td { border-top: .25mm solid black; }
+  .vertical-table tbody tr:last-child td { border-bottom: .25mm solid black; }
+  .term {
+    height: 7.25mm; text-align: right; padding-right: 1.1mm;
+    font-size: 11.5pt; font-weight: 700;
+  }
+  .answer-grid {
+    display: grid; width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto); grid-auto-flow: column;
+    row-gap: 1.3mm; margin: 1.7mm 0 0; padding: 0; list-style: none;
+  }
+  .answer-item { display: grid; grid-template-columns: 5mm minmax(0, 1fr); gap: .9mm; }
+  .answer-number { align-self: start; line-height: 7.2mm; text-align: center; font-size: 9pt; font-weight: 700; }
+  .answer-boxes { display: grid; gap: 1.2mm; }
+  .answer-box {
+    display: grid; place-items: center; min-height: 7.2mm;
+    border: .25mm solid black; font-size: 11.5pt; font-weight: 700;
+  }
+  .aligned-answers { position: relative; }
+  .aligned-answers::before {
+    content: attr(data-label); position: absolute; right: calc(100% + 1mm); top: 0;
+    height: 100%; writing-mode: vertical-rl; transform: rotate(180deg);
+    text-align: center; font-size: 7.5pt; font-weight: 700;
+  }
+  .aligned-answers .answer-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-rows: auto; gap: 1.1mm; padding: 0 .55mm;
+  }
+  .aligned-answers .answer-item { display: block; }
+  .pair-groups {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10mm; margin-top: 6mm;
+  }
+  .mixed-pairs { margin-top: 2.2mm; }
+  .section-heading {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 0 2mm; border-bottom: .35mm solid black; font-size: 10pt;
+  }
+  .section-heading span { border: .35mm solid black; border-bottom: 0; padding: .55mm 2.7mm; }
+  .extra-addition-heading { width: calc((100% - 10mm) / 2); }
+  .pair-table {
+    margin-left: -4.5mm; width: calc(100% + 4.5mm); table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .pair-table .pair-number { width: 4.5mm; }
+  .pair-table .pair-result { width: 30mm; }
+  .pair-table tbody th { text-align: center; font-size: 8pt; font-weight: 400; }
+  .pair-table td { height: 13.5mm; border: .25mm solid black; }
+  .pair-table .expression { padding: 0 1.3mm; font-size: 11.5pt; font-weight: 700; white-space: nowrap; }
+  .mixed-pairs td { height: 7.1mm; }
+  .paper-footer {
+    position: absolute; bottom: 11mm; left: 24.7mm; right: 21mm;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.85fr); align-items: baseline; gap: 2mm;
+    font-size: 6.8pt; color: #333;
+  }
+  .paper-footer span:nth-child(2) { text-align: center; overflow-wrap: anywhere; }
+  .paper-footer span:last-child { text-align: right; overflow-wrap: anywhere; }
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    :root, body { background: white; }
+    main { width: auto; margin: 0; }
+    .screen, body:not(.print-ready) .preview { display: none !important; }
+    .preview { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="screen">
+    <p><a id="category-back" data-translate="Kembali ke Halaman Utama" href="index.html">Kembali ke Halaman Utama</a></p>
+    <h1 id="generator-title">Generator Soal Resmi IMARIA Kategori C</h1>
+    <p class="meta" data-translate="Tujuh materi · A4">Tujuh materi · A4</p>
+    <div class="toolbar">
+      <input id="event" type="text" maxlength="64" value="IMARIA Nasional" autocomplete="off" hidden>
+      <input id="year" type="number" min="2027" max="9999" step="1" value="2027" hidden>
+      <div id="pdf-actions" class="toolbar-row toolbar-actions" role="group" aria-label="PDF dan cetak">
+        <button id="download-questions" type="button" disabled data-translate="Unduh Soal Resmi">Unduh Soal Resmi</button>
+        <button id="download-key" type="button" disabled data-translate="Unduh Kunci Jawaban">Unduh Kunci Jawaban</button>
+        <button id="print" type="button" disabled data-translate="Cetak Materi Ini">Cetak Materi Ini</button>
+      </div>
+      <div class="material-picker">
+        <label for="material" data-translate="Pilih Materi">Pilih Materi</label>
+        <select id="material"></select>
+      </div>
+      <div class="material-picker">
+        <button id="archive" type="button" data-translate="Konfirmasi &amp; Unduh Arsip" disabled>Konfirmasi &amp; Unduh Arsip</button>
+        <button id="logo-change" type="button" data-translate="Ganti Logo">Ganti Logo</button>
+        <input id="logo" type="file" accept="image/png,image/jpeg" hidden>
+        <button id="logo-reset" type="button" data-translate="Gunakan Logo Bawaan" hidden>Gunakan Logo Bawaan</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+  </header>
+  <div class="preview">
+    <section id="paper" class="paper" aria-labelledby="paper-title"></section>
+  </div>
+</main>
+<script>
+const materials = [
+  { name: "PS Tambah Kurang", heading: "Perhitungan Sempoa", minutes: 3,
+    symbol: "±", code: "PS/TK" },
+  { name: "PS Perkalian", heading: "Perhitungan Sempoa", minutes: 3,
+    symbol: "×", code: "PS/K" },
+  { name: "PS Pembagian", heading: "Perhitungan Sempoa", minutes: 3,
+    symbol: "÷", code: "PS/B" },
+  { name: "MA Tambah Kurang", heading: "Perhitungan Mental", minutes: 1,
+    symbol: "±", code: "MA/TK", alignedAnswers: true },
+  { name: "MA Perkalian", heading: "Perhitungan Mental", minutes: 1,
+    symbol: "×", code: "MA/K" },
+  { name: "MA Pembagian", heading: "Perhitungan Mental", minutes: 1,
+    symbol: "÷", code: "MA/B" },
+  { name: "Ekstra", heading: "Ekstra", minutes: 1,
+    code: "PS/EKS" },
+];
+
+const integer = new Intl.NumberFormat("id-ID");
+function generateSempoa(random) {
+  "use strict";
+
+  const formulaNames = ["Singkat", "R+5", "R-5", "R+10", "R-10", "RGab+", "RGab-"];
+  const formulaRanges = [[71, 90], [8, 18], [1, 5], [50, 60], [6, 15], [10, 22], [1, 6]];
+  const groupRange = [100, 109];
+  const levels = [
+    { name: "Mudah", min: 8, max: 9, kinds: 2, quota: 3 },
+    { name: "Sedang", min: 10, max: 11, kinds: 3, quota: 5 },
+    { name: "Sulit", min: 12, max: 15, kinds: 4, quota: 2 }
+  ];
+  const digits = Array.from({ length: 10 }, (_, i) => i);
+  const signedSlots = [1, 3, 6, 8];
+  const nonzeroDigits = digits.slice(1).flatMap(digit => [digit, digit]);
+
+  function shuffle(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function inRange(value, [min, max]) {
+    return min <= value && value <= max;
+  }
+
+  function isDirect(digit, operand) {
+    const value = Math.abs(operand);
+    const upper = Math.floor(digit / 5);
+    const lower = digit % 5;
+    const upperChange = Math.floor(value / 5);
+    const lowerChange = value % 5;
+    return operand >= 0
+      ? upper + upperChange <= 1 && lower + lowerChange <= 4
+      : upper >= upperChange && lower >= lowerChange;
+  }
+
+  function classify(digit, operand) {
+    if (isDirect(digit, operand)) return 0;
+    const result = digit + operand;
+    const negative = Number(operand < 0);
+    if (result >= 0 && result < 10) return 1 + negative;
+    const complement = operand - Math.sign(operand) * 10;
+    return (isDirect(digit, complement) ? 3 : 5) + negative;
+  }
+
+  function analyze(terms) {
+    const counts = Array(7).fill(0);
+    const frequencies = Array(10).fill(0);
+    const trace = [];
+    let subtotal = 0;
+    for (const [row, term] of terms.entries()) {
+      const tens = Math.floor(Math.abs(term) / 10);
+      const units = Math.abs(term) % 10;
+      frequencies[tens]++;
+      frequencies[units]++;
+      let codes = [];
+      if (row > 0) {
+        // Proses puluhan lebih dulu. Perubahan ini tidak menggeser digit satuan.
+        const signedTens = tens * Math.sign(term);
+        const tensCode = classify(Math.floor(subtotal / 10) % 10, signedTens);
+        const afterTens = subtotal + signedTens * 10;
+        const unitsCode = classify(afterTens % 10, units * Math.sign(term));
+        codes = [tensCode, unitsCode];
+        counts[tensCode]++;
+        counts[unitsCode]++;
+      }
+      subtotal += term;
+      trace.push({ subtotal, codes });
+    }
+    const formulaTotal = 18 - counts[0];
+    const kinds = counts.slice(1).filter(Boolean).length;
+    const level = levels.findIndex(rule => inRange(formulaTotal, [rule.min, rule.max]) && kinds >= rule.kinds);
+    return { terms, counts, frequencies, trace, answer: subtotal, formulaTotal, kinds, level };
+  }
+
+  function signPlan() {
+    const rows = shuffle(digits.slice(1));
+    // Sebar 12 pengurangan ke 9 baris. Tiga baris mendapat dua pengurangan.
+    const schedule = Array.from({ length: 12 }, (_, i) => rows[i % rows.length]);
+    const bySlot = Array.from({ length: 10 }, () => []);
+    shuffle(signedSlots).forEach((slot, i) => {
+      bySlot[slot] = schedule.slice(i * 3, i * 3 + 3).sort((a, b) => a - b);
+    });
+    return bySlot;
+  }
+
+  function difficultyPlan() {
+    const hardSlots = shuffle(signedSlots).slice(0, 2);
+    const rest = shuffle([0, 0, 0, 1, 1, 1, 1, 1]);
+    return digits.map(slot => hardSlots.includes(slot) ? 2 : rest.pop());
+  }
+
+  function sampleQuestion(minusRows, level) {
+    const zeros = shuffle(digits).slice(0, 2);
+    const digitBag = shuffle(nonzeroDigits);
+    let subtotal = 0;
+    const terms = [];
+    for (const row of digits) {
+      const tens = digitBag.pop();
+      const units = zeros.includes(row) ? 0 : digitBag.pop();
+      const term = (10 * tens + units) * (minusRows.includes(row) ? -1 : 1);
+      subtotal += term;
+      if (subtotal < 0) return null;
+      terms.push(term);
+    }
+    const question = analyze(terms);
+    return question.level === level ? question : null;
+  }
+
+  function groupCounts(questions) {
+    const counts = Array(7).fill(0);
+    for (const question of questions) question.counts.forEach((count, i) => { counts[i] += count; });
+    return counts;
+  }
+
+  function penalty(counts) {
+    const total = 180 - counts[0];
+    const distance = (value, [min, max]) => Math.max(0, min - value, value - max);
+    return 2 * distance(total, groupRange) ** 2 + counts.reduce((sum, count, i) =>
+      sum + distance(count, formulaRanges[i]) ** 2, 0);
+  }
+
+  function findGroup(usedTerms, previousSigns) {
+    const signs = signPlan();
+    if (signs.map(rows => rows.join()).join("|") === previousSigns) return null;
+    const plan = difficultyPlan();
+    const pools = [];
+    for (const slot of digits) {
+      const choices = [];
+      const keys = new Set();
+      for (let attempt = 0; choices.length < 48 && attempt < 4000; attempt++) {
+        const question = sampleQuestion(signs[slot], plan[slot]);
+        if (!question) continue;
+        const key = question.terms.join();
+        if (usedTerms.has(key) || keys.has(key)) continue;
+        keys.add(key);
+        choices.push(question);
+      }
+      if (choices.length === 0) return null;
+      pools.push(choices);
+    }
+
+    const pick = array => array[Math.floor(random() * array.length)];
+    const chosen = pools.map(pick);
+    let counts = groupCounts(chosen);
+    let score = penalty(counts);
+    for (let attempt = 0; score > 0 && attempt < 2600; attempt++) {
+      const slot = pick(digits);
+      const replacement = pick(pools[slot]);
+      const updated = counts.map((count, i) => count - chosen[slot].counts[i] + replacement.counts[i]);
+      const next = penalty(updated);
+      const temperature = 0.2 + 1.1 * (1 - attempt / 2600);
+      if (next <= score || random() < Math.exp((score - next) / temperature)) {
+        chosen[slot] = replacement;
+        counts = updated;
+        score = next;
+      }
+    }
+    if (score || new Set(chosen.map(question => question.terms.join())).size !== 10) return null;
+    return chosen;
+  }
+
+  function verify(groups) {
+    if (groups.length !== 2) return false;
+    const seen = new Set();
+    const signLayouts = [];
+    for (const group of groups) {
+      if (group.length !== 10) return false;
+      const coverage = Array(10).fill(0);
+      const quota = Array(3).fill(0);
+      const layout = [];
+      for (const [slot, question] of group.entries()) {
+        const { terms } = question;
+        if (terms.length !== 10 || terms[0] < 10 || terms.some(term =>
+          !Number.isInteger(term) || !inRange(Math.abs(term), [10, 99]))) return false;
+        const check = analyze(terms);
+        const minus = terms.flatMap((term, row) => term < 0 ? [row] : []);
+        const expectedMinus = signedSlots.includes(slot) ? 3 : 0;
+        const bothPlacesUseFormulas = [0, 1].every(place => check.trace.some(row => row.codes[place] > 0));
+        if (minus.length !== expectedMinus || !bothPlacesUseFormulas || check.trace.some(row => row.subtotal < 0) ||
+            !check.frequencies.every(count => count === 2) || check.level < 0 ||
+            (check.level === 2 && expectedMinus === 0) || seen.has(terms.join()) ||
+            check.answer !== question.answer || check.counts.join() !== question.counts.join()) return false;
+        seen.add(terms.join());
+        quota[check.level]++;
+        minus.forEach(row => coverage[row]++);
+        layout.push(minus.join());
+      }
+      if (quota.some((count, i) => count !== levels[i].quota) ||
+          coverage.slice(1).some(count => count < 1) || penalty(groupCounts(group)) !== 0) return false;
+      signLayouts.push(layout.join("|"));
+    }
+    return signLayouts[0] !== signLayouts[1];
+  }
+
+  function generatePacket() {
+    const groups = [];
+    const usedTerms = new Set();
+    let previousSigns = "";
+    for (let group = 0; group < 2; group++) {
+      let questions;
+      for (let attempt = 0; attempt < 50 && !questions; attempt++) {
+        questions = findGroup(usedTerms, previousSigns);
+      }
+      if (!questions) throw new Error("Paket belum terbentuk. Klik Acak Paket Baru untuk mencoba lagi.");
+      questions.forEach(question => usedTerms.add(question.terms.join()));
+      previousSigns = questions.map(question =>
+        question.terms.flatMap((term, row) => term < 0 ? [row] : []).join()).join("|");
+      groups.push(questions);
+    }
+    if (!verify(groups)) throw new Error("Paket gagal validasi. Klik Acak Paket Baru untuk mencoba lagi.");
+    return groups;
+  }
+
+  return generatePacket().flat().map(question => question.terms);
+}
+
+function generatePerkalianSempoa(random) {
+  "use strict";
+
+  const digits = Array.from({ length: 10 }, (_, digit) => String(digit));
+  const numberFormat = new Intl.NumberFormat("id-ID");
+
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  function digitPool(alphabet, counts) {
+    return alphabet.flatMap((digit, index) => Array(counts[index]).fill(digit));
+  }
+
+  function balancedCounts(size, lower, extra) {
+    const counts = Array(size).fill(lower);
+    for (const index of shuffle(Array.from(counts.keys())).slice(0, extra)) {
+      counts[index]++;
+    }
+    return counts;
+  }
+
+  function questionShapes(category) {
+    if (category === "CD") return Array.from({ length: 30 }, () => [3, 1]);
+    if (category === "E") return Array.from({ length: 30 }, () => [2, 2]);
+    if (category === "F") return Array.from({ length: 30 }, (_, i) => i % 2 === 0 ? [3, 2] : [2, 3]);
+
+    const box = () => shuffle([4, 4, 4, 2, 2, 2, ...Array(9).fill(3)]).map(front => [front, 6 - front]);
+    return [...box(), ...box()];
+  }
+
+  function fillGroup(rows, side, counts, alphabet = digits) {
+    const pool = digitPool(alphabet, counts);
+    const positions = rows.flatMap(row => row[side].map((_, index) => ({ row, side, index })));
+    const leading = positions.filter(position => position.index === 0);
+    const nonzero = shuffle(pool.filter(digit => digit !== "0"));
+    const remaining = shuffle([...nonzero.slice(leading.length), ...pool.filter(digit => digit === "0")]);
+    for (const [index, { row }] of leading.entries()) row[side][0] = nonzero[index];
+    for (const [offset, position] of positions.filter(position => position.index > 0).entries()) {
+      position.row[side][position.index] = remaining[offset];
+    }
+    return positions;
+  }
+
+  function initialize(category, rows) {
+    if (category === "CD") {
+      return [
+        fillGroup(rows, 0, Array(10).fill(9)),
+        fillGroup(rows, 1, balancedCounts(8, 3, 6), digits.slice(2)),
+      ];
+    }
+    if (category === "E" || category === "F") {
+      const counts = () => category === "E" ? Array(10).fill(6) : balancedCounts(10, 7, 5);
+      return [fillGroup(rows, 0, counts()), fillGroup(rows, 1, counts())];
+    }
+
+    const frontCounts = balancedCounts(10, 4, 5);
+    const backCounts = frontCounts.map(count => 9 - count);
+    const left = rows.slice(0, 15);
+    const right = rows.slice(15);
+    return [
+      fillGroup(left, 0, frontCounts), fillGroup(left, 1, backCounts),
+      fillGroup(right, 0, backCounts), fillGroup(right, 1, frontCounts),
+    ];
+  }
+
+  function allowedQuestion(category, [front, back]) {
+    if (front[0] === "0" || back[0] === "0") return false;
+    if (category === "CD") {
+      return new Set(front).size > 1 && front.filter(digit => digit === "0").length <= 1;
+    }
+    return [front, back].every(factor => factor.join("") !== "10" && new Set(factor).size > 1)
+      && !(front.at(-1) === "0" && back.at(-1) === "0");
+  }
+
+  function repairQuestion(category, row, groups) {
+    for (const group of shuffle([...groups])) {
+      for (const source of shuffle(group.filter(position => position.row === row))) {
+        const from = row[source.side];
+        for (const target of shuffle(group.filter(position => position.row !== row))) {
+          const to = target.row[target.side];
+          const a = from[source.index];
+          const b = to[target.index];
+          if (a === b || (source.index === 0 && b === "0") || (target.index === 0 && a === "0")) continue;
+          from[source.index] = b;
+          to[target.index] = a;
+          if (allowedQuestion(category, row) && allowedQuestion(category, target.row)) return true;
+          from[source.index] = a;
+          to[target.index] = b;
+        }
+      }
+    }
+    return false;
+  }
+
+  function generatePackage(category) {
+    for (let attempt = 0; attempt < 400; attempt++) {
+      const rows = questionShapes(category).map(shape => shape.map(length => Array(length).fill("")));
+      const groups = initialize(category, rows);
+      if (!rows.every(row => allowedQuestion(category, row) || repairQuestion(category, row, groups))) continue;
+
+      const pairs = rows.map(row => row.map(factor => Number(factor.join(""))));
+      const uniqueQuestions = new Set(pairs.map(pair => [...pair].sort((a, b) => a - b).join("×")));
+      if (uniqueQuestions.size === pairs.length) return pairs;
+    }
+    throw new Error("Paket belum berhasil dibuat. Coba acak lagi.");
+  }
+
+  function generateNewPackage(category, fingerprints) {
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const pairs = generatePackage(category);
+      const fingerprint = pairs.map(pair => [...pair].sort((a, b) => a - b).join("×")).sort().join("|");
+      if (fingerprints.has(fingerprint)) continue;
+      fingerprints.add(fingerprint);
+      return pairs;
+    }
+    throw new Error("Paket baru belum terbentuk. Klik Acak Paket Baru untuk mencoba lagi.");
+  }
+
+  return generateNewPackage("CD", new Set());
+}
+
+function generatePembagianSempoa(random) {
+  "use strict";
+
+  const settings = {
+    "description": "Puluhan atau ratusan ÷ satuan",
+    "ranges": [
+      [
+        2,
+        9,
+        11,
+        99,
+        10,
+        99
+      ],
+      [
+        2,
+        9,
+        11,
+        99,
+        100,
+        999
+      ]
+    ],
+    "differentDigits": true
+  };
+  const numberFormat = new Intl.NumberFormat("id-ID");
+
+  function buildPool([minDivisor, maxDivisor, minAnswer, maxAnswer, minDividend, maxDividend]) {
+    const pool = [];
+    for (let divisor = minDivisor; divisor <= maxDivisor; divisor++) {
+      if (settings.excludeMultiplesOfTen && divisor % 10 === 0) continue;
+      for (let answer = minAnswer; answer <= maxAnswer; answer++) {
+        const dividend = divisor * answer;
+        if (dividend < minDividend || dividend > maxDividend) continue;
+        if (settings.differentDigits && /^(\d)\1+$/.test(String(dividend))) continue;
+        pool.push([dividend, divisor]);
+      }
+    }
+    return pool;
+  }
+
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  const pools = settings.ranges.map(buildPool);
+
+  function sample(pool, count) {
+    const indexes = new Set();
+    while (indexes.size < count) indexes.add(Math.floor(random() * pool.length));
+    return Array.from(indexes, index => pool[index]);
+  }
+
+  function generateNewPackage(fingerprints) {
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const first = sample(pools[0], 6);
+      const second = sample(pools[1], 24);
+      const pairs = settings.alternating
+        ? first.flatMap((pair, index) => [pair, second[index]])
+        : shuffle([...first, ...second]);
+      const fingerprint = pairs.map(([a, b]) => a + "÷" + b).sort().join("|");
+      if (fingerprints.has(fingerprint)) continue;
+      fingerprints.add(fingerprint);
+      return pairs;
+    }
+    throw new Error("Paket baru belum terbentuk. Klik Acak Paket Baru untuk mencoba lagi.");
+  }
+
+  return generateNewPackage(new Set());
+}
+
+function generateMental(random) {
+  function isDirect(units, step) {
+    const digit = Math.abs(step);
+    const lower = units % 5 + Math.sign(step) * (digit % 5);
+    const upper = Math.floor(units / 5) + Math.sign(step) * Math.floor(digit / 5);
+    return lower >= 0 && lower <= 4 && upper >= 0 && upper <= 1;
+  }
+
+  // Singkat, R+5, R−5, R+10, R−10, RGab+, RGab−.
+  function formula(total, step) {
+    const units = total % 10;
+    if (isDirect(units, step)) return 0;
+    const negative = Number(step < 0);
+    if (units + step >= 0 && units + step <= 9) return 1 + negative;
+    const complement = step - Math.sign(step) * 10;
+    return (isDirect(units, complement) ? 3 : 5) + negative;
+  }
+
+  const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const negativePositions = [1, 3, 6, 8];
+  const formulaNames = ["Singkat", "R+5", "R−5", "R+10", "R−10", "RGab+", "RGab−"];
+  const minimum = [19, 2, 1, 15, 2, 2, 1];
+  const maximum = [21, 10, 2, 21, 4, 7, 3];
+  const groupSize = 10;
+  const pick = items => items[Math.floor(random() * items.length)];
+
+  function shuffle(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function buildPools() {
+    const pools = new Map();
+    const minusMasks = [0];
+    for (let first = 1; first <= 5; first++) {
+      for (let second = first + 1; second <= 5; second++) {
+        minusMasks.push((1 << first) | (1 << second));
+      }
+    }
+    for (const minusMask of minusMasks) {
+      const profiles = new Map();
+      const terms = [];
+      const counts = Array(7).fill(0);
+
+      function visit(total, usedDigits) {
+        const row = terms.length;
+        if (row === 6) {
+          const level = 5 - counts[0];
+          const kinds = counts.slice(1).filter(Boolean).length;
+          if (level < 2 || (level >= 3 && kinds < 2)) return;
+          const key = usedDigits + "/" + counts.join("");
+          let profile = profiles.get(key);
+          if (!profile) {
+            const used = digits.filter(digit => (usedDigits & (1 << digit)) !== 0);
+            profile = { used, counts: [...counts], choices: [] };
+            profiles.set(key, profile);
+            const poolKey = minusMask + "/" + level;
+            if (!pools.has(poolKey)) pools.set(poolKey, []);          pools.get(poolKey).push(profile);
+          }
+          profile.choices.push({ steps: [...terms], answer: total });
+          return;
+        }
+        for (const digit of digits) {
+          const bit = 1 << digit;
+          if (usedDigits & bit) continue;
+          const step = (minusMask & (1 << row)) !== 0 ? -digit : digit;
+          if (total + step < 0) continue;
+          const type = row > 0 ? formula(total, step) : -1;
+          terms.push(step);
+          if (row > 0) counts[type]++;
+          visit(total + step, usedDigits | bit);
+          if (row > 0) counts[type]--;
+          terms.pop();
+        }
+      }
+
+      visit(0, 0);
+    }
+    return pools;
+  }
+
+  function createGenerator() {
+    const pools = buildPools();
+
+    function findGroup(usedQuestions) {
+      const levels = shuffle([2, 2, 2, 3, 3, 3, 3, 3, pick([4, 5]), pick([4, 5])]);
+
+      // Eight signs across five rows, with at most two in each row.
+      const rows = shuffle(shuffle([1, 1, 2, 2, 3, 3, 4, 4, 5, 5]).slice(0, 8));
+      const minusMasks = negativePositions.map((_, index) => {
+        const first = rows[index * 2];
+        const second = rows[index * 2 + 1];
+        return first === second ? 0 : (1 << first) | (1 << second);
+      });
+      if (minusMasks.includes(0)) return null;
+      const options = levels.map((level, index) => {
+        const negativeIndex = negativePositions.indexOf(index);
+        return pools.get((minusMasks[negativeIndex] ?? 0) + "/" + level);
+      });
+      if (options.some(pool => !pool?.length)) return null;
+
+      // Keep each slot's sign and difficulty fixed while balancing group totals.
+      const digitCounts = Array(10).fill(0);
+      const formulaCounts = Array(7).fill(0);
+      function adjust(profile, delta) {
+        for (const digit of profile.used) digitCounts[digit] += delta;
+        for (let i = 0; i < formulaCounts.length; i++) {
+          formulaCounts[i] += delta * profile.counts[i];
+        }
+      }
+
+      function penalty() {
+        let score = 0;
+        for (const digit of digits) {
+          const difference = Math.max(0, 6 - digitCounts[digit], digitCounts[digit] - 7);
+          score += difference * difference;
+        }
+        for (let i = 1; i < formulaCounts.length; i++) {
+          const difference = Math.max(0, minimum[i] - formulaCounts[i], formulaCounts[i] - maximum[i]);
+          score += 2 * difference * difference;
+        }
+        return score;
+      }
+
+      const chosen = options.map(pick);
+      chosen.forEach(profile => adjust(profile, 1));
+      let score = penalty();
+      const limit = 4500;
+      for (let trial = 0; trial < limit && score > 0; trial++) {
+        const slot = Math.floor(random() * groupSize);
+        const before = chosen[slot];
+        const after = pick(options[slot]);
+        if (after === before) continue;
+        adjust(before, -1);
+        adjust(after, 1);
+        const next = penalty();
+        const temperature = 1.6 * (1 - trial / limit) + 0.15;
+        if (next <= score || random() < Math.exp((score - next) / temperature)) {
+          chosen[slot] = after;
+          score = next;
+        } else {
+          adjust(after, -1);
+          adjust(before, 1);
+        }
+      }
+      if (score !== 0) return null;
+
+      const group = [];
+      const groupKeys = new Set();
+      for (const [index, profile] of chosen.entries()) {
+        const available = profile.choices.filter(question => {
+          const key = question.steps.join(",");
+          return !usedQuestions.has(key) && !groupKeys.has(key);
+        });
+        if (available.length === 0) return null;
+        const question = pick(available);
+        groupKeys.add(question.steps.join(","));
+        group.push({ ...question, level: levels[index], counts: profile.counts });
+      }
+      groupKeys.forEach(key => usedQuestions.add(key));
+      return group;
+    }
+
+    return function generate() {
+      const packet = [];
+      const usedQuestions = new Set();
+      for (let group = 0; group < 2; group++) {
+        let questions;
+        for (let attempt = 0; attempt < 100 && !questions; attempt++) {
+          questions = findGroup(usedQuestions);
+        }
+        if (!questions) throw new Error("Paket belum terbentuk. Klik Acak Paket Baru untuk mencoba lagi.");
+        packet.push(...questions);
+      }
+      return packet;
+    };
+  }
+
+  return createGenerator()().map(question => question.steps);
+}
+
+function generatePerkalianMental(random) {
+  "use strict";
+
+  const digits = Array.from({ length: 10 }, (_, digit) => digit);
+  const units = digits.slice(2);
+  const numberFormat = new Intl.NumberFormat("id-ID");
+
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  function pairKey(a, b) {
+    return Math.min(a, b) + "×" + Math.max(a, b);
+  }
+
+  function generateUnitsPackage() {
+    const allPairs = units.flatMap((a, index) => units.slice(index).map(b => [a, b]));
+    const fewer = shuffle([...units]).slice(0, 4);
+    const omitted = new Set();
+    // From the full multiplication table, remove six distinct facts. The
+    // four selected digits then appear seven times; the others appear eight.
+    while (omitted.size < 6) {
+      omitted.clear();
+      const pool = shuffle([...units, ...fewer]);
+      for (let i = 0; i < pool.length; i += 2) {
+        omitted.add(pairKey(pool[i], pool[i + 1]));
+      }
+    }
+
+    const facts = allPairs.filter(([a, b]) => !omitted.has(pairKey(a, b)))
+      .map(([a, b]) => ({ a, b, temporary: false }));
+    // Pair the four odd-degree digits temporarily. Each closed walk then
+    // balances both factor positions. Removing the temporary pairs leaves
+    // the odd-degree digits split 3/4 and the others split 4/4.
+    const edges = shuffle([
+      ...facts,
+      { a: fewer[0], b: fewer[1], temporary: true },
+      { a: fewer[2], b: fewer[3], temporary: true },
+    ]);
+    const questions = [];
+    while (edges.length) {
+      let current = edges[0].a;
+      let index = edges.findIndex(edge => edge.a === current || edge.b === current);
+      while (index !== -1) {
+        const [edge] = edges.splice(index, 1);
+        const next = edge.a === current ? edge.b : edge.a;
+        if (!edge.temporary) questions.push([current, next]);
+        current = next;
+        index = edges.findIndex(edge => edge.a === current || edge.b === current);
+      }
+    }
+    return shuffle(questions);
+  }
+
+  function generateTensPackage() {
+    // The round-robin pairing covers each digit once in every round.
+    // Six rounds give six appearances per digit, with no repeated pair.
+    const wheel = shuffle([...digits]);
+    const eligible = [];
+    for (let round = 0; round < 9; round++) {
+      const pairs = wheel.slice(0, 5).map((a, index) => [a, wheel[9 - index]]);
+      if (!pairs.some(([a, b]) => pairKey(a, b) === "0×1")) eligible.push(pairs);
+      wheel.splice(1, 0, wheel.pop());
+    }
+    const fronts = shuffle(eligible).slice(0, 6).flatMap(round => round.map(([a, b]) => {
+      const swap = a === 0 || (b !== 0 && random() < 0.5);
+      return swap ? 10 * b + a : 10 * a + b;
+    }));
+
+    const [fewerLeft, fewerRight] = shuffle([...units]);
+    const multipliersFor = fewer => shuffle([...units, ...units.filter(n => n !== fewer)]);
+    const makeBox = (start, fewer) => {
+      const multipliers = multipliersFor(fewer);
+      return shuffle(fronts.slice(start, start + 15)).map((front, i) => [front, multipliers[i]]);
+    };
+    return [...makeBox(0, fewerLeft), ...makeBox(15, fewerRight)];
+  }
+
+  function generateNewPackage(category, fingerprints) {
+    const generatePackage = category === "CD" || category === "E"
+      ? generateUnitsPackage : generateTensPackage;
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const pairs = generatePackage();
+      const fingerprint = pairs.map(([a, b]) => a + "×" + b).sort().join("|");
+      if (fingerprints.has(fingerprint)) continue;
+      fingerprints.add(fingerprint);
+      return pairs;
+    }
+    throw new Error("Paket baru belum terbentuk. Klik Acak Paket Baru untuk mencoba lagi.");
+  }
+
+  return generateNewPackage("CD", new Set());
+}
+
+function generatePembagianMental(random) {
+  "use strict";
+
+  const numberFormat = new Intl.NumberFormat("id-ID");
+
+  function shuffle(items) {
+    for (let index = items.length - 1; index > 0; index--) {
+      const otherIndex = Math.floor(random() * (index + 1));
+      [items[index], items[otherIndex]] = [items[otherIndex], items[index]];
+    }
+    return items;
+  }
+
+  function generateNewPackage(category, fingerprints) {
+    const usesSingleDigitAnswers = category === "CD" || category === "E";
+    const minAnswer = usesSingleDigitAnswers ? 2 : 12;
+    const maxAnswer = usesSingleDigitAnswers ? 9 : 99;
+    const dividendThreshold = usesSingleDigitAnswers ? 10 : 100;
+    const smallerCount = 6;
+    const smallerDividends = [];
+    const largerDividends = [];
+
+    for (let divisor = 2; divisor <= 9; divisor++) {
+      for (let answer = minAnswer; answer <= maxAnswer; answer++) {
+        const dividend = divisor * answer;
+        const pool = dividend < dividendThreshold ? smallerDividends : largerDividends;
+        pool.push([dividend, divisor]);
+      }
+    }
+
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const questions = [
+        ...shuffle(smallerDividends).slice(0, smallerCount),
+        ...shuffle(largerDividends).slice(0, 30 - smallerCount),
+      ];
+      const fingerprint = questions.map(([dividend, divisor]) => dividend + "÷" + divisor).sort().join("|");
+      if (fingerprints.has(fingerprint)) continue;
+      fingerprints.add(fingerprint);
+      return shuffle(questions);
+    }
+    throw new Error("Paket baru belum terbentuk. Klik Acak Paket Baru untuk mencoba lagi.");
+  }
+
+  return generateNewPackage("CD", new Set());
+}
+
+function generateEkstra(random) {
+  "use strict";
+
+  const formulaNames = ["Singkat", "R+5", "R-5", "R+10", "R-10", "RGab+", "RGab-"];
+  const formulaRanges = [[71, 90], [8, 18], [1, 5], [50, 60], [6, 15], [10, 22], [1, 6]];
+  const groupRange = [100, 109];
+  const levels = [
+    { name: "Mudah", min: 8, max: 9, kinds: 2, quota: 3 },
+    { name: "Sedang", min: 10, max: 11, kinds: 3, quota: 5 },
+    { name: "Sulit", min: 12, max: 15, kinds: 4, quota: 2 }
+  ];
+  const digits = Array.from({ length: 10 }, (_, i) => i);
+  const signedSlots = [1, 3, 6, 8];
+  const nonzeroDigits = digits.slice(1).flatMap(digit => [digit, digit]);
+
+  function shuffle(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function inRange(value, [min, max]) {
+    return min <= value && value <= max;
+  }
+
+  function isDirect(digit, operand) {
+    const value = Math.abs(operand);
+    const upper = Math.floor(digit / 5);
+    const lower = digit % 5;
+    const upperChange = Math.floor(value / 5);
+    const lowerChange = value % 5;
+    return operand >= 0
+      ? upper + upperChange <= 1 && lower + lowerChange <= 4
+      : upper >= upperChange && lower >= lowerChange;
+  }
+
+  function classify(digit, operand) {
+    if (isDirect(digit, operand)) return 0;
+    const result = digit + operand;
+    const negative = Number(operand < 0);
+    if (result >= 0 && result < 10) return 1 + negative;
+    const complement = operand - Math.sign(operand) * 10;
+    return (isDirect(digit, complement) ? 3 : 5) + negative;
+  }
+
+  function analyze(terms) {
+    const counts = Array(7).fill(0);
+    const frequencies = Array(10).fill(0);
+    const trace = [];
+    let subtotal = 0;
+    for (const [row, term] of terms.entries()) {
+      const tens = Math.floor(Math.abs(term) / 10);
+      const units = Math.abs(term) % 10;
+      frequencies[tens]++;
+      frequencies[units]++;
+      let codes = [];
+      if (row > 0) {
+        // Proses puluhan lebih dulu. Perubahan ini tidak menggeser digit satuan.
+        const signedTens = tens * Math.sign(term);
+        const tensCode = classify(Math.floor(subtotal / 10) % 10, signedTens);
+        const afterTens = subtotal + signedTens * 10;
+        const unitsCode = classify(afterTens % 10, units * Math.sign(term));
+        codes = [tensCode, unitsCode];
+        counts[tensCode]++;
+        counts[unitsCode]++;
+      }
+      subtotal += term;
+      trace.push({ subtotal, codes });
+    }
+    const formulaTotal = 18 - counts[0];
+    const kinds = counts.slice(1).filter(Boolean).length;
+    const level = levels.findIndex(rule => inRange(formulaTotal, [rule.min, rule.max]) && kinds >= rule.kinds);
+    return { terms, counts, frequencies, trace, answer: subtotal, formulaTotal, kinds, level };
+  }
+
+  function signPlan() {
+    const rows = shuffle(digits.slice(1));
+    // Sebar 12 pengurangan ke 9 baris. Tiga baris mendapat dua pengurangan.
+    const schedule = Array.from({ length: 12 }, (_, i) => rows[i % rows.length]);
+    const bySlot = Array.from({ length: 10 }, () => []);
+    shuffle(signedSlots).forEach((slot, i) => {
+      bySlot[slot] = schedule.slice(i * 3, i * 3 + 3).sort((a, b) => a - b);
+    });
+    return bySlot;
+  }
+
+  function difficultyPlan() {
+    const hardSlots = shuffle(signedSlots).slice(0, 2);
+    const rest = shuffle([0, 0, 0, 1, 1, 1, 1, 1]);
+    return digits.map(slot => hardSlots.includes(slot) ? 2 : rest.pop());
+  }
+
+  function sampleQuestion(minusRows, level) {
+    const zeros = shuffle(digits).slice(0, 2);
+    const digitBag = shuffle(nonzeroDigits);
+    let subtotal = 0;
+    const terms = [];
+    for (const row of digits) {
+      const tens = digitBag.pop();
+      const units = zeros.includes(row) ? 0 : digitBag.pop();
+      const term = (10 * tens + units) * (minusRows.includes(row) ? -1 : 1);
+      subtotal += term;
+      if (subtotal < 0) return null;
+      terms.push(term);
+    }
+    const question = analyze(terms);
+    return question.level === level && hasFormulaPlaces(question, 2) ? question : null;
+  }
+
+  function groupCounts(questions) {
+    const counts = Array(7).fill(0);
+    for (const question of questions) question.counts.forEach((count, i) => { counts[i] += count; });
+    return counts;
+  }
+
+  function penalty(counts) {
+    const total = 180 - counts[0];
+    const distance = (value, [min, max]) => Math.max(0, min - value, value - max);
+    return 2 * distance(total, groupRange) ** 2 + counts.reduce((sum, count, i) =>
+      sum + distance(count, formulaRanges[i]) ** 2, 0);
+  }
+
+  function findGroup(usedTerms, previousSigns) {
+    const signs = signPlan();
+    if (signs.map(rows => rows.join()).join("|") === previousSigns) return null;
+    const plan = difficultyPlan();
+    const pools = [];
+    for (const slot of digits) {
+      const choices = [];
+      const keys = new Set();
+      for (let attempt = 0; choices.length < 48 && attempt < 4000; attempt++) {
+        const question = sampleQuestion(signs[slot], plan[slot]);
+        if (!question) continue;
+        const key = question.terms.join();
+        if (usedTerms.has(key) || keys.has(key)) continue;
+        keys.add(key);
+        choices.push(question);
+      }
+      if (choices.length === 0) return null;
+      pools.push(choices);
+    }
+
+    const pick = array => array[Math.floor(random() * array.length)];
+    const chosen = pools.map(pick);
+    let counts = groupCounts(chosen);
+    let score = penalty(counts);
+    for (let attempt = 0; score > 0 && attempt < 2600; attempt++) {
+      const slot = pick(digits);
+      const replacement = pick(pools[slot]);
+      const updated = counts.map((count, i) => count - chosen[slot].counts[i] + replacement.counts[i]);
+      const next = penalty(updated);
+      const temperature = 0.2 + 1.1 * (1 - attempt / 2600);
+      if (next <= score || random() < Math.exp((score - next) / temperature)) {
+        chosen[slot] = replacement;
+        counts = updated;
+        score = next;
+      }
+    }
+    if (score || new Set(chosen.map(question => question.terms.join())).size !== 10) return null;
+    return chosen;
+  }
+
+  function verify(groups) {
+    if (groups.length !== 1) return false;
+    const seen = new Set();
+    for (const group of groups) {
+      if (group.length !== 10) return false;
+      const coverage = Array(10).fill(0);
+      const quota = Array(3).fill(0);
+      for (const [slot, question] of group.entries()) {
+        const { terms } = question;
+        if (terms.length !== 10 || terms[0] < 10 || terms.some(term =>
+          !Number.isInteger(term) || !inRange(Math.abs(term), [10, 99]))) return false;
+        const check = analyze(terms);
+        if (!hasFormulaPlaces(check, 2)) return false;
+        const minus = terms.flatMap((term, row) => term < 0 ? [row] : []);
+        const expectedMinus = signedSlots.includes(slot) ? 3 : 0;
+        if (minus.length !== expectedMinus || check.trace.some(row => row.subtotal < 0) ||
+            !check.frequencies.every(count => count === 2) || check.level < 0 ||
+            (check.level === 2 && expectedMinus === 0) || seen.has(terms.join()) ||
+            check.answer !== question.answer || check.counts.join() !== question.counts.join()) return false;
+        seen.add(terms.join());
+        quota[check.level]++;
+        minus.forEach(row => coverage[row]++);
+      }
+      if (quota.some((count, i) => count !== levels[i].quota) ||
+          coverage.slice(1).some(count => count < 1) || penalty(groupCounts(group)) !== 0) return false;
+    }
+    return true;
+  }
+
+  const category = "CD";
+
+  function randomInt(min, max) {
+    return min + Math.floor(random() * (max - min + 1));
+  }
+
+  function balancedDigits(size) {
+    const quota = Math.floor(size / 10);
+    const remainder = shuffle(digits).slice(0, size % 10);
+    return shuffle([...digits.flatMap(digit => Array(quota).fill(digit)), ...remainder]);
+  }
+
+  function factor(bag, width) {
+    const parts = bag.splice(0, width);
+    if (parts[0] === 0) {
+      const firstNonzero = parts.findIndex(Boolean);
+      if (firstNonzero < 0) return 0;
+      [parts[0], parts[firstNonzero]] = [parts[firstNonzero], parts[0]];
+    }
+    return new Set(parts).size > 1 ? Number(parts.join("")) : 0;
+  }
+
+  function multiplication() {
+    const shapes = {
+      CD: Array.from({ length: 10 }, () => [3, 1]),
+      E: Array.from({ length: 10 }, () => [2, 2]),
+      F: Array.from({ length: 10 }, (_, slot) => slot % 2 ? [2, 3] : [3, 2]),
+      G: shuffle([[4, 2], [4, 2], [2, 4], [2, 4], ...Array.from({ length: 6 }, () => [3, 3])])
+    }[category];
+
+    for (let attempt = 0; attempt < 5000; attempt++) {
+      const totals = [0, 1].map(side => shapes.reduce((sum, pair) => sum + pair[side], 0));
+      const firstBag = balancedDigits(category === "G" ? totals[0] + totals[1] : totals[0]);
+      const secondBag = category === "G" ? firstBag : balancedDigits(totals[1]);
+      const extraMultipliers = shuffle(digits.slice(2)).slice(0, 2);
+      const multipliers = category === "CD" ? shuffle([...digits.slice(2), ...extraMultipliers]) : [];
+      const problems = [];
+      const seen = new Set();
+      for (const [leftWidth, rightWidth] of shapes) {
+        const left = factor(firstBag, leftWidth);
+        const right = category === "CD" ? multipliers.pop() : factor(secondBag, rightWidth);
+        if (!left || !right || left === 10 || right === 10) break;
+        if (category === "CD" && String(left).split("0").length > 2) break;
+        if ((category === "F" || category === "G") && (left % 100 === 0 || right % 100 === 0)) break;
+        if (left % 10 === 0 && right % 10 === 0) break;
+        const signature = [left, right].sort((a, b) => a - b).join(":");
+        if (seen.has(signature)) break;
+        seen.add(signature);
+        problems.push([left, right, left * right]);
+      }
+      if (problems.length === 10) return problems;
+    }
+    throw new Error("Paket perkalian belum terbentuk.");
+  }
+
+  function division() {
+    const specifications = {
+      CD: [[2, 9], [11, 99], [2, 3]],
+      E: [[2, 9], [101, 999], [3, 4]],
+      F: [[11, 99], [11, 99], [3, 4]]
+    };
+    const widths = specifications[category]
+      ? shuffle(specifications[category][2].flatMap((width, index) => Array(index === 0 ? 2 : 8).fill(width)))
+      : [];
+    const seen = new Set();
+    return digits.map(slot => {
+      const specification = specifications[category];
+      const [divisorRange, resultRange] = specification
+        ?? (slot % 2 ? [[10, 99], [101, 999]] : [[100, 999], [11, 99]]);
+
+      for (let attempt = 0; attempt < 2000; attempt++) {
+        const divisor = randomInt(...divisorRange);
+        if (category === "F" && divisor % 10 === 0) continue;
+        const answer = randomInt(...resultRange);
+        const dividend = divisor * answer;
+        const shown = String(dividend);
+        if (widths.length && shown.length !== widths[slot]) continue;
+        if (["CD", "E"].includes(category) && new Set(shown).size < 2) continue;
+        const signature = dividend + ":" + divisor;
+        if (seen.has(signature)) continue;
+        seen.add(signature);
+        return [dividend, divisor, answer];
+      }
+      throw new Error("Paket pembagian belum terbentuk.");
+    });
+  }
+
+  function hasFormulaPlaces(question, minimum) {
+    const places = new Set();
+    for (const { codes } of question.trace) {
+      codes.forEach((code, index) => {
+        if (code) places.add(codes.length - 1 - index);
+      });
+    }
+    return places.size >= minimum;
+  }
+
+  const previousPackages = new Set();
+  function newPackage() {
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const addition = findGroup(new Set(), "");
+      if (!addition || !verify([addition])) continue;
+      const signature = addition.map(question => question.terms.join()).join("|");
+      if (previousPackages.has(signature)) continue;
+      const packet = { addition, multiplication: multiplication(), division: division() };
+      previousPackages.add(signature);
+      return packet;
+    }
+    throw new Error("Paket belum terbentuk. Klik Acak Paket Baru untuk mencoba lagi.");
+  }
+
+  return (() => {
+      const { addition, multiplication, division } = newPackage();
+      return [addition.map(question => question.terms), multiplication, division];
+    })();
+}
+
+function annualRandom(year, materialIndex, categorySeed, eventSeed) {
+  let state = Math.imul(year, 0x9e3779b1) ^ Math.imul(materialIndex + 1, 0x85ebca77) ^ Math.imul(categorySeed, 0x27d4eb2d) ^ eventSeed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let value = Math.imul(state ^ (state >>> 15), state | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function calculateAnnualPack(year, eventSeed) {
+  return [generateSempoa, generatePerkalianSempoa, generatePembagianSempoa, generateMental, generatePerkalianMental, generatePembagianMental, generateEkstra].map((generate, materialIndex) => {
+    const random = annualRandom(year, materialIndex, 3, eventSeed);
+    for (let attempt = 0; attempt < 30; attempt++) {
+      try {
+        return generate(random);
+      } catch (error) {
+        if (attempt === 29) throw error;
+      }
+    }
+  });
+}
+
+const recentPacks = {"2027":[[[39,45,86,30,60,12,79,75,24,81],[93,48,10,-35,-66,-25,72,97,10,84],[36,27,43,21,97,50,60,14,88,59],[50,89,32,-40,-52,-16,83,71,47,69],[59,36,89,46,47,25,30,81,70,12],[87,10,27,36,48,93,15,90,45,62],[71,46,-38,70,99,28,-54,21,65,-30],[77,80,48,21,65,30,93,45,21,96],[80,-63,94,76,71,21,50,-94,-53,28],[51,26,81,90,69,75,43,43,80,27],[90,85,61,74,60,29,83,25,37,14],[42,80,57,47,-86,-33,25,19,69,-10],[99,70,86,23,20,48,64,15,13,75],[40,17,-31,59,92,86,50,-83,-42,76],[16,90,93,87,58,40,46,23,17,25],[62,34,18,26,14,59,79,50,30,87],[40,91,-75,97,68,41,20,-23,-83,65],[90,41,23,86,75,92,56,81,30,47],[93,-50,75,-14,80,63,-18,24,62,97],[34,56,10,61,93,24,52,80,78,97]],[[427,8],[216,4],[718,3],[820,6],[884,3],[467,9],[243,6],[423,6],[525,5],[904,4],[608,8],[596,2],[139,5],[562,7],[307,2],[770,3],[924,5],[384,3],[591,2],[849,2],[760,4],[370,6],[101,8],[869,8],[350,7],[196,9],[512,7],[336,5],[879,9],[515,7]],[[295,5],[288,9],[256,4],[94,2],[180,2],[426,6],[60,3],[84,2],[72,3],[232,4],[84,6],[301,7],[658,7],[320,4],[810,9],[680,8],[285,5],[150,6],[270,5],[54,3],[306,9],[118,2],[120,6],[171,3],[210,7],[384,6],[100,2],[352,8],[297,9],[177,3]],[[6,9,5,2,3,7],[8,1,2,6,-7,-4],[4,1,5,2,7,3],[4,9,-8,-3,5,1],[1,8,2,4,3,9],[6,2,4,7,1,3],[8,-3,9,-2,5,6],[9,5,1,6,4,8],[7,8,-5,3,-9,6],[8,4,6,2,5,7],[3,5,2,8,9,6],[1,6,5,-7,8,-2],[7,3,6,4,1,5],[8,-7,9,6,-3,2],[4,6,2,7,8,1],[8,2,5,9,3,4],[8,9,7,-3,2,-4],[6,9,1,4,2,5],[8,7,-1,6,-4,5],[4,3,1,9,7,5]],[[2,2],[2,8],[9,4],[8,6],[2,3],[4,2],[6,5],[7,7],[3,7],[5,9],[2,6],[6,7],[7,5],[4,4],[3,6],[3,3],[9,9],[8,4],[8,8],[9,7],[7,2],[9,8],[5,2],[6,9],[4,5],[4,3],[6,6],[3,9],[5,8],[5,5]],[[6,2],[6,3],[36,6],[24,8],[14,7],[35,5],[56,8],[8,4],[30,5],[20,5],[64,8],[21,7],[36,4],[16,4],[24,3],[42,6],[63,9],[56,7],[40,8],[9,3],[8,2],[12,3],[20,4],[10,2],[63,7],[48,8],[12,6],[4,2],[28,4],[54,9]],[[[53,30,14,84,97,16,80,79,25,62],[88,-34,67,-70,-34,21,60,91,55,29],[14,90,81,45,20,38,37,66,92,75],[16,95,-65,27,40,-43,21,70,-88,93],[46,60,73,18,22,91,74,58,90,35],[70,23,72,94,14,89,85,63,10,65],[64,-25,93,-70,-34,81,50,71,26,98],[35,86,70,24,60,82,53,97,91,14],[45,92,92,30,15,73,-66,-10,48,-87],[13,60,75,82,46,29,49,80,73,15]],[[821,3,2463],[768,2,1536],[207,9,1863],[436,4,1744],[455,7,3185],[706,6,4236],[939,8,7512],[982,6,5892],[411,5,2055],[305,7,2135]],[[256,8,32],[52,2,26],[531,9,59],[686,7,98],[90,3,30],[364,4,91],[160,5,32],[340,5,68],[135,3,45],[623,7,89]]]],"2028":[[[57,60,54,80,84,97,36,21,92,13],[15,70,47,58,-69,-20,81,93,34,-26],[37,93,81,57,10,59,64,62,80,42],[72,-30,-17,-19,56,82,43,59,80,46],[10,94,63,25,75,98,61,37,20,84],[59,58,42,60,79,30,71,63,12,48],[64,30,63,28,85,91,-20,-54,-97,17],[75,73,53,69,10,24,24,68,80,19],[76,49,45,31,-29,-87,80,21,30,-65],[60,89,72,32,43,61,17,48,95,50],[89,14,67,20,10,56,59,23,38,47],[55,74,-93,81,49,-12,27,80,63,-60],[67,78,15,59,40,21,43,82,60,39],[71,53,64,-18,-26,90,87,-30,45,29],[36,10,62,21,34,59,50,74,97,88],[51,15,70,28,97,48,36,46,92,30],[97,63,-25,12,19,-40,45,60,78,-83],[57,40,39,86,90,28,36,14,21,57],[90,-63,71,48,47,60,-55,28,-13,92],[38,97,50,62,51,93,44,62,81,70]],[[719,2],[650,2],[959,2],[760,9],[679,4],[952,6],[343,4],[422,8],[326,4],[690,8],[896,8],[754,7],[713,6],[601,6],[154,9],[788,5],[293,8],[804,3],[107,7],[543,3],[405,9],[422,7],[637,5],[150,4],[829,2],[654,7],[838,5],[788,3],[102,3],[131,5]],[[328,8],[177,3],[161,7],[630,9],[58,2],[295,5],[360,9],[84,3],[345,5],[42,3],[273,3],[300,4],[24,2],[540,6],[252,7],[168,4],[585,9],[276,6],[400,5],[594,6],[415,5],[855,9],[76,2],[864,9],[52,2],[210,5],[405,5],[497,7],[189,3],[135,9]],[[1,6,9,7,8,3],[5,9,1,-7,8,-3],[2,9,4,7,3,8],[9,-3,-1,6,5,4],[2,6,7,1,5,3],[4,9,6,5,2,3],[4,-1,9,6,5,-8],[2,7,6,1,5,8],[1,8,3,-4,-2,7],[5,8,6,9,4,2],[6,5,2,9,1,3],[6,-4,-1,3,9,7],[5,6,2,9,7,3],[2,-1,9,-6,7,8],[3,5,7,2,1,4],[9,4,8,2,5,1],[5,3,-8,4,9,-6],[4,6,5,2,7,8],[4,3,6,-5,-2,8],[4,8,3,1,9,7]],[[3,5],[4,3],[7,7],[5,6],[8,6],[6,9],[8,5],[4,6],[7,9],[6,6],[8,3],[3,2],[5,4],[5,5],[8,8],[3,3],[9,5],[3,9],[4,4],[7,3],[9,8],[9,9],[2,7],[2,2],[2,8],[4,7],[2,4],[7,8],[6,7],[9,2]],[[18,9],[24,8],[54,9],[32,8],[18,6],[15,5],[6,3],[8,4],[16,8],[4,2],[6,2],[40,8],[56,7],[24,4],[9,3],[8,2],[12,2],[24,6],[72,9],[14,7],[30,6],[72,8],[21,7],[48,8],[14,2],[27,9],[16,2],[18,2],[42,6],[81,9]],[[[63,59,81,23,62,70,70,54,49,81],[42,-18,34,98,-67,50,-53,10,76,92],[67,32,99,86,80,71,44,32,55,10],[90,-84,80,22,-39,56,-37,16,41,75],[17,13,90,54,95,86,26,82,37,40],[23,69,58,20,41,65,43,97,87,10],[39,63,-17,78,62,55,14,-90,-82,40],[13,57,60,79,84,25,39,24,16,80],[20,91,47,-64,79,-56,32,81,85,-30],[18,94,14,59,60,30,57,37,22,68]],[[478,4,1912],[489,6,2934],[716,7,5012],[204,5,1020],[855,8,6840],[901,9,8109],[339,2,678],[621,6,3726],[537,3,1611],[620,4,2480]],[[132,3,44],[26,2,13],[328,4,82],[54,2,27],[465,5,93],[116,4,29],[544,8,68],[392,8,49],[192,2,96],[342,9,38]]]],"2029":[[[20,84,65,61,73,28,90,93,74,15],[60,30,59,17,61,-48,-78,-39,25,24],[40,22,58,69,30,61,19,77,38,54],[22,49,83,10,87,-73,-69,-51,60,45],[92,56,84,41,80,31,72,90,73,65],[56,94,13,60,80,82,19,47,32,57],[52,-48,37,60,-16,18,40,79,59,-23],[64,10,35,69,58,38,72,90,12,74],[89,23,-45,-19,31,67,20,45,-80,67],[70,28,80,29,13,56,13,64,54,97],[40,18,91,69,50,27,43,76,28,53],[84,-59,25,23,17,46,-19,-80,36,70],[20,66,95,73,15,42,18,84,73,90],[40,28,91,65,80,-95,74,32,-67,-31],[47,89,10,51,82,50,63,32,96,47],[45,89,25,36,19,20,74,30,86,17],[72,50,-10,-36,-28,34,14,86,79,95],[19,38,65,87,63,40,42,72,90,15],[90,61,-38,-27,-40,54,59,61,23,87],[30,83,42,62,18,91,46,57,57,90]],[[771,8],[808,3],[290,8],[597,9],[289,3],[630,4],[611,8],[864,9],[510,3],[195,2],[290,7],[720,6],[386,5],[350,6],[353,5],[894,4],[260,6],[549,6],[803,5],[389,5],[467,2],[644,7],[361,7],[754,7],[225,2],[211,9],[759,4],[143,9],[867,4],[472,8]],[[837,9],[360,4],[135,3],[378,9],[174,2],[297,3],[664,8],[81,3],[84,7],[60,3],[174,6],[774,9],[426,6],[26,2],[720,8],[122,2],[96,2],[296,4],[864,9],[147,7],[160,4],[270,5],[54,3],[320,4],[819,9],[540,9],[600,8],[564,6],[154,7],[178,2]],[[9,2,5,8,1,6],[8,-2,9,-4,7,3],[1,2,3,5,6,8],[8,1,3,2,-4,-9],[6,3,2,5,9,7],[6,3,4,1,8,5],[6,7,4,-9,-8,1],[2,5,4,6,3,7],[9,5,-6,8,7,-4],[7,2,5,4,9,1],[3,6,1,8,9,2],[8,5,-6,7,-4,9],[5,1,6,3,4,2],[7,-3,2,9,5,-8],[9,3,7,6,2,1],[2,8,4,5,6,1],[9,4,-1,-7,3,8],[8,2,5,1,7,3],[5,7,3,-6,4,-8],[7,6,5,4,9,2]],[[5,2],[2,2],[8,8],[9,9],[5,4],[3,2],[3,9],[2,6],[8,5],[4,3],[7,6],[7,5],[6,5],[9,2],[4,4],[2,4],[5,3],[3,3],[9,8],[7,9],[4,8],[3,7],[6,6],[5,5],[6,8],[8,3],[6,9],[8,7],[4,6],[7,7]],[[27,3],[6,3],[12,6],[9,3],[35,5],[16,2],[56,8],[4,2],[8,2],[63,9],[21,3],[42,7],[40,8],[36,6],[15,5],[21,7],[16,8],[48,8],[18,6],[12,3],[10,2],[54,9],[24,4],[35,7],[28,4],[6,2],[8,4],[42,6],[20,4],[16,4]],[[[30,60,89,59,57,41,34,21,87,62],[94,-28,56,-38,72,16,70,13,-50,49],[41,91,50,66,75,84,37,80,32,29],[70,62,63,17,-80,-51,49,-49,53,82],[28,53,84,61,73,52,40,76,90,19],[52,86,41,93,40,78,10,92,63,75],[76,-59,50,-14,26,92,30,43,-17,88],[37,86,57,40,40,61,95,92,12,83],[85,16,-93,78,22,15,-73,46,40,-90],[95,31,70,44,85,89,60,63,12,72]],[[890,4,3560],[284,7,1988],[203,8,1624],[614,6,3684],[559,9,5031],[164,3,492],[796,9,7164],[231,2,462],[757,8,6056],[308,5,1540]],[[39,3,13],[728,8,91],[198,9,22],[288,9,32],[495,9,55],[130,2,65],[170,5,34],[120,4,30],[92,4,23],[792,8,99]]]],"2030":[[[29,30,69,20,81,17,84,57,64,53],[94,-53,26,63,-87,50,87,20,14,-19],[70,34,72,61,51,84,59,80,62,39],[97,41,98,31,50,-52,-74,26,-30,86],[95,36,14,46,27,79,80,30,58,21],[45,20,13,46,27,95,88,37,96,10],[76,51,69,54,81,-87,-23,20,-94,30],[36,83,54,10,46,99,52,72,18,70],[97,56,-40,-79,12,23,13,-46,80,58],[54,86,93,12,64,52,87,70,31,90],[79,23,30,64,14,65,89,57,21,80],[28,21,98,67,-70,-91,53,50,63,-44],[82,93,94,86,64,21,77,10,55,30],[93,-19,-24,-37,50,42,87,65,10,68],[70,90,26,32,98,85,71,54,34,16],[50,42,80,86,69,21,13,97,35,74],[78,93,60,78,30,16,-44,-51,-22,95],[89,15,90,30,35,82,62,46,47,17],[90,-10,-14,-28,56,75,28,96,43,37],[11,93,34,80,85,62,92,67,74,50]],[[420,7],[387,4],[408,6],[335,5],[990,4],[441,3],[590,4],[575,9],[368,2],[302,6],[166,8],[219,6],[982,7],[597,3],[650,5],[605,6],[492,8],[334,4],[286,7],[273,5],[787,5],[785,2],[181,3],[840,9],[912,8],[516,3],[447,2],[136,2],[901,8],[726,9]],[[81,3],[553,7],[261,9],[120,8],[130,5],[72,2],[84,7],[244,4],[396,4],[176,8],[105,5],[544,8],[252,3],[485,5],[426,6],[585,9],[56,4],[512,8],[472,8],[162,6],[294,7],[110,2],[68,2],[405,5],[712,8],[528,6],[150,6],[291,3],[96,8],[284,4]],[[7,3,2,8,5,4],[8,9,7,-4,2,-6],[3,4,5,2,9,7],[7,2,6,1,-5,-9],[1,4,9,3,8,6],[8,4,2,3,7,5],[5,-2,8,-9,1,6],[3,5,8,6,1,9],[4,-1,-2,9,7,5],[3,4,7,6,8,1],[3,8,5,9,7,4],[6,9,2,-1,5,-3],[1,3,8,5,9,6],[2,6,-4,3,1,-8],[2,3,7,1,5,4],[6,7,5,3,9,8],[8,-7,9,2,-6,4],[4,9,5,1,2,8],[9,-5,2,6,-4,7],[8,3,1,6,2,7]],[[7,6],[4,8],[8,8],[3,3],[7,7],[4,7],[3,4],[8,9],[4,6],[2,2],[5,5],[9,2],[2,8],[8,7],[5,9],[9,9],[4,4],[2,3],[6,9],[9,4],[3,8],[3,5],[9,7],[7,2],[6,5],[6,3],[6,6],[2,6],[8,5],[5,4]],[[12,2],[21,7],[30,6],[64,8],[28,4],[4,2],[20,5],[63,7],[8,2],[6,2],[49,7],[54,6],[27,9],[6,3],[21,3],[56,7],[25,5],[45,5],[12,3],[81,9],[72,8],[10,2],[9,3],[42,7],[24,6],[24,8],[36,9],[8,4],[36,4],[36,6]],[[[85,16,30,87,73,19,40,62,92,45],[70,32,83,-19,54,-96,-74,18,52,60],[50,74,20,32,59,66,19,47,38,18],[41,97,-80,80,-53,26,34,51,62,-97],[78,61,92,49,13,78,40,26,35,50],[54,23,95,17,79,40,36,10,28,68],[72,-15,65,38,79,90,36,-40,-18,24],[76,72,35,58,41,80,96,20,49,13],[90,-68,37,60,25,79,31,-15,-44,28],[13,59,28,58,69,60,77,23,40,14]],[[176,5,880],[909,3,2727],[341,7,2387],[425,9,3825],[123,3,369],[946,8,7568],[587,9,5283],[687,4,2748],[308,2,616],[502,6,3012]],[[64,4,16],[126,7,18],[603,9,67],[485,5,97],[36,2,18],[144,2,72],[340,5,68],[270,9,30],[158,2,79],[130,2,65]]]]};
+
+function generateAnnualPack(year, eventSeed = 0) {
+  return (eventSeed === 0 ? recentPacks[year] : undefined) ?? calculateAnnualPack(year, eventSeed);
+}
+
+let activeYear;
+let activePack;
+
+const paper = document.querySelector("#paper");
+const printButton = document.querySelector("#print");
+const status = document.querySelector("#status");
+const materialPicker = document.querySelector("#material");
+const yearInput = document.querySelector("#year");
+
+function verticalGroup(questions, start, aligned = false) {
+  const numbers = questions.map((_, i) => start + i);
+  const headings = numbers.map(number => `<th scope="col">${number}</th>`).join("");
+  const termRows = questions.map(question => question.terms ?? question.steps);
+  const rows = termRows[0].map((_, row) => {
+    const cells = termRows.map(terms => `<td class="term">${integer.format(terms[row])}</td>`).join("");
+    return `<tr><th scope="row"><span class="row-number">${row + 1}</span></th>${cells}</tr>`;
+  }).join("");
+  const answers = numbers.map((number) => `
+    <li class="answer-item">
+      ${aligned ? "" : `<span class="answer-number">${number}</span>`}
+      <span class="answer-boxes">
+        <span class="answer-box"></span>
+        <span class="answer-box"></span>
+      </span>
+    </li>`).join("");
+  const answerGrid = `<ol class="answer-grid" start="${start}" aria-label="${rangeLabel(start, numbers.at(-1), true)}">${answers}</ol>`;
+  return `<section class="vertical-group">
+    <table class="vertical-table" aria-label="${rangeLabel(start, numbers.at(-1))}">
+      <colgroup><col class="gutter"><col class="question-columns" span="10"></colgroup>
+      <thead><tr><th></th>${headings}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    ${aligned ? `<div class="aligned-answers" data-label="${tr("JAWAB")}">${answerGrid}</div>` : answerGrid}
+  </section>`;
+}
+
+function pairGroup(pairs, start, symbol, title = "") {
+  const rows = pairs.map(([left, right], i) => `
+    <tr>
+      <th scope="row">${start + i}</th>
+      <td class="expression">${integer.format(left)} ${symbol} ${integer.format(right)} = </td>
+      <td aria-label="${tr("Ruang koreksi")}"></td>
+    </tr>`).join("");
+  return `<section class="pair-group">
+    ${title ? sectionHeading(title, symbol) : ""}
+    <table class="pair-table" aria-label="${title || rangeLabel(start, start + pairs.length - 1)}">
+      <colgroup><col class="pair-number"><col><col class="pair-result"></colgroup>
+      <tbody>${rows}</tbody>
+    </table>
+  </section>`;
+}
+
+function sectionHeading(title, symbol, className = "") {
+  return `<h3 class="section-heading ${className}">${title}<span>${symbol}</span></h3>`;
+}
+
+function renderQuestions(material, questions) {
+  if (material.symbol === "±") {
+    return verticalGroup(questions.slice(0, 10), 1, material.alignedAnswers)
+      + verticalGroup(questions.slice(10), 11, material.alignedAnswers);
+  }
+  if (!material.symbol) {
+    return sectionHeading(tr("PS Tambah Kurang"), "±", "extra-addition-heading")
+      + verticalGroup(questions.addition, 1) + `
+      <div class="pair-groups mixed-pairs">
+        ${pairGroup(questions.multiplication, 1, "×", tr("PS Kali"))}
+        ${pairGroup(questions.division, 1, "÷", tr("PS Bagi"))}
+      </div>`;
+  }
+  return `<div class="pair-groups">
+    ${pairGroup(questions.slice(0, 15), 1, material.symbol)}
+    ${pairGroup(questions.slice(15), 16, material.symbol)}
+  </div>`;
+}
+
+function render(index) {
+  const { material, questions } = getMaterial(index);
+
+  paper.innerHTML = `
+    <div class="paper-heading">
+      <h2 id="paper-title">${escapeHtml(eventTitle())}</h2>
+      <img alt="${tr("Logo IMARIA")}" src="${customLogo?.preview ?? defaultLogoPreview}">
+    </div>
+    <div class="paper-meta">
+      <div class="meta-box subject${material.symbol ? "" : " extra"}"><span>${escapeHtml(tr(material.heading))}</span>
+        ${material.symbol ? `<span>${material.symbol}</span>` : ""}<span>${durationLabel(material.minutes)}</span></div>
+      <div class="meta-box category"><span>${tr("Soal Resmi")}</span><span>${categoryLabel()}</span></div>
+    </div>
+    ${renderQuestions(material, questions)}
+    <footer class="paper-footer">
+      <span>© ${activeYear} PT IMA GLOBAL LINK</span>
+      <span>${escapeHtml(eventTitle())}</span>
+      <span>${escapeHtml(documentCode(material))}</span>
+    </footer>
+  `;
+}
+
+function readVertical(packed) {
+  return packed.map(steps => ({ steps, answer: steps.reduce((sum, value) => sum + value, 0) }));
+}
+
+function readPairs(packed, symbol) {
+  return packed.map(([left, right]) => [left, right, symbol === "×" ? left * right : left / right]);
+}
+
+function readQuestions(packed, symbol) {
+  if (symbol === "±") return readVertical(packed);
+  if (symbol) return readPairs(packed, symbol);
+  const [addition, multiplication, division] = packed;
+  return {
+    addition: readVertical(addition),
+    multiplication: readPairs(multiplication, "×"),
+    division: readPairs(division, "÷"),
+  };
+}
+
+function getMaterial(index) {
+  const material = materials[index];
+  return { material, questions: readQuestions(activePack[index], material.symbol) };
+}
+
+const pdfCategory = "C";
+const pdfLayout = {"left":18,"right":12,"top":12,"metaGap":17,"footer":11,"compact":false};
+const defaultLogoPreview = "data:image/png;base64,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";
+let customLogo = null;
+const defaultPdfLogo = {"width":416,"height":107,"data":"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"};
+const pdfFontWidths = [[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];
+const downloadQuestionsButton = document.querySelector("#download-questions");
+const downloadKeyButton = document.querySelector("#download-key");
+
+function drawWorksheet({ material, questions }, includeKey) {
+  const pt = mm => mm * 72 / 25.4;
+  const { left, right, top, metaGap, footer, compact } = pdfLayout;
+  const edge = 210 - right;
+  const width = edge - left;
+  const commands = [];
+  const n = value => value.toFixed(3);
+  const x = value => n(pt(value));
+  const y = value => n(pt(297 - value));
+  const integerFormat = new Intl.NumberFormat("id-ID");
+  const decimalFormat = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const formatInteger = value => integerFormat.format(value);
+
+  function text(value, horizontal, vertical, { size = 11.5, bold = true, align = "left", verticalText = false, maxWidth = Infinity } = {}) {
+    const chars = Array.from(String(value));
+    const widths = pdfFontWidths[bold ? 1 : 0];
+    const units = chars.reduce((total, character) => total + (widths[character.charCodeAt(0) - 32] ?? 556), 0);
+    size = Math.min(size, units ? pt(maxWidth) * 1000 / units : size);
+    const length = units * size / 1000;
+    const hex = chars.map(character => character.charCodeAt(0).toString(16).padStart(2, "0")).join("");
+    const font = bold ? "F2" : "F1";
+    if (verticalText) {
+      commands.push(`BT /${font} ${size} Tf 0 1 -1 0 ${x(horizontal)} ${n(pt(297 - vertical) - length / 2)} Tm <${hex}> Tj ET`);
+      return;
+    }
+    const offset = align === "right" ? length : align === "center" ? length / 2 : 0;
+    commands.push(`BT /${font} ${size} Tf 1 0 0 1 ${n(pt(horizontal) - offset)} ${n(pt(297 - vertical) - size * .31)} Tm <${hex}> Tj ET`);
+  }
+
+  function line(x1, y1, x2, y2, weight = .25) {
+    commands.push(`${x(weight)} w ${x(x1)} ${y(y1)} m ${x(x2)} ${y(y2)} l S`);
+  }
+
+  function box(leftEdge, topEdge, boxWidth, height, weight = .25) {
+    commands.push(`${x(weight)} w ${x(leftEdge)} ${y(topEdge + height)} ${x(boxWidth)} ${x(height)} re S`);
+  }
+
+  function metaBox(labels, ratios, start, totalWidth, rowTop) {
+    const height = 7.2;
+    const share = totalWidth / ratios.reduce((sum, ratio) => sum + ratio, 0);
+    box(start, rowTop, totalWidth, height, .4);
+    labels.forEach((label, index) => {
+      const cellWidth = ratios[index] * share;
+      if (index) line(start, rowTop, start, rowTop + height, .2);
+      text(label, start + cellWidth / 2, rowTop + height / 2, { size: 8.5, align: "center" });
+      start += cellWidth;
+    });
+  }
+
+  function drawAnswerBoxes(group, firstNumber, start, printCurrency, aligned) {
+    const height = 7.2;
+    const pairHeight = 2 * height + 1.2;
+    const stagger = pairHeight + 1.3;
+    const unit = width / group.length;
+    if (aligned) text(tr(includeKey ? "KUNCI" : "JAWAB"), left - 2.3, start + pairHeight / 2, { size: 7.5, verticalText: true });
+    group.forEach((question, index) => {
+      const pair = Math.floor(index / 2);
+      const boxRight = aligned ? left + unit * (index + 1) - .55 : left + unit * (pair + 1) * 2;
+      const boxLeft = aligned ? left + unit * index + .55 : left + unit * pair * 2 + 5.9;
+      const boxTop = aligned ? start : start + (index % 2) * stagger;
+      const center = (boxLeft + boxRight) / 2;
+      if (!aligned) text(firstNumber + index, boxLeft - 3.4, boxTop + height / 2, { size: 9, align: "center" });
+      box(boxLeft, boxTop, boxRight - boxLeft, height);
+      box(boxLeft, boxTop + height + 1.2, boxRight - boxLeft, height);
+      if (printCurrency) text("$", boxLeft + .9, boxTop + height / 2, { size: 8 });
+      if (includeKey) {
+        const answer = printCurrency ? decimalFormat.format(question.answer / 100) : formatInteger(question.answer);
+        text(answer, center, boxTop + height / 2, { align: "center" });
+      }
+    });
+    return start + pairHeight + (aligned ? 0 : stagger);
+  }
+
+  function drawVerticalGroup(group, firstNumber, start, printCurrency = false, aligned = false) {
+    const columnWidth = width / group.length;
+    const headerHeight = compact ? 5.4 : 5;
+    const rowHeight = compact ? 6.7 : 7.25;
+    const rowCount = (group[0].terms ?? group[0].steps).length;
+    const tableTop = start + headerHeight;
+    const termsBottom = tableTop + rowCount * rowHeight;
+    const tableBottom = compact ? termsBottom + 2 * rowHeight : termsBottom;
+    const border = compact ? .38 : .25;
+    line(left, tableTop, edge, tableTop, border);
+    line(left, tableBottom, edge, tableBottom, border);
+    for (let index = 0; index <= group.length; index++) {
+      const boundary = left + index * columnWidth;
+      line(boundary, tableTop, boundary, tableBottom, border);
+    }
+    for (let row = 0; row < rowCount; row++) {
+      text(row + 1, left - 1.3, tableTop + (row + .5) * rowHeight, { size: compact ? 6 : 7.5, bold: false, align: "right" });
+    }
+    group.forEach((question, index) => {
+      const columnLeft = left + index * columnWidth;
+      const center = columnLeft + columnWidth / 2;
+      text(firstNumber + index, center, start + headerHeight / 2, { size: compact ? 7.5 : 9, align: "center" });
+      (question.terms ?? question.steps).forEach((term, row) => {
+        const baseline = tableTop + (row + .5) * rowHeight;
+        if (printCurrency && row === 0) text("$", columnLeft + .75, baseline);
+        const number = printCurrency ? decimalFormat.format(term / 100) : String(term);
+        text(number, columnLeft + columnWidth - (compact ? .8 : 1.1), baseline, { align: "right" });
+      });
+      if (compact && includeKey) text(question.answer, center, termsBottom + rowHeight / 2, { align: "center" });
+    });
+    if (compact) {
+      line(left, termsBottom, edge, termsBottom, border);
+      commands.push("0.73 G");
+      line(left, termsBottom + rowHeight, edge, termsBottom + rowHeight, .18);
+      commands.push("0 G");
+      text(tr(includeKey ? "KUNCI" : "JAWAB"), left - 2, termsBottom + rowHeight, { size: 6, verticalText: true });
+      return tableBottom;
+    }
+    return drawAnswerBoxes(group, firstNumber, termsBottom + 1.7, printCurrency, aligned);
+  }
+
+  const pairWidth = (width - 10) / 2;
+
+  function sectionTitle(label, symbol, columnLeft, start) {
+    const titleHeight = 5.5;
+    const end = columnLeft + pairWidth;
+    line(columnLeft, start + titleHeight, end, start + titleHeight, .35);
+    box(end - 10, start, 10, titleHeight, .35);
+    text(label, columnLeft, start + titleHeight / 2, { size: 10 });
+    text(symbol, end - 5, start + titleHeight / 2, { size: 10, align: "center" });
+    return start + titleHeight + 2;
+  }
+
+  function drawPairColumn(group, firstNumber, symbol, columnLeft, start, title) {
+    const rowHeight = title ? 7.1 : 13.5;
+    const tableTop = title ? sectionTitle(title, symbol, columnLeft, start) : start;
+    const tableHeight = rowHeight * group.length;
+    const boundary = columnLeft + pairWidth - 30;
+    box(columnLeft, tableTop, pairWidth, tableHeight);
+    line(boundary, tableTop, boundary, tableTop + tableHeight);
+    group.forEach(([first, second, answer], index) => {
+      const rowTop = tableTop + index * rowHeight;
+      if (index) line(columnLeft, rowTop, columnLeft + pairWidth, rowTop);
+      text(firstNumber + index, columnLeft - 1.2, rowTop + rowHeight / 2, { size: 8, bold: false, align: "right" });
+      text(`${formatInteger(first)} ${symbol} ${formatInteger(second)} =${includeKey ? " " + formatInteger(answer) : ""}`,
+        columnLeft + 1.3, rowTop + rowHeight / 2);
+    });
+  }
+
+  const pdfLogo = customLogo ?? defaultPdfLogo;
+  const logoWidth = Math.min(22, 5.7 * pdfLogo.width / pdfLogo.height);
+  const logoHeight = logoWidth * pdfLogo.height / pdfLogo.width;
+  text(eventTitle(), left + 1, top + 2.82, { size: 13, maxWidth: width - 25 });
+  commands.push(`q ${x(logoWidth)} 0 0 ${x(logoHeight)} ${x(edge - logoWidth)} ${y(top + logoHeight)} cm /IMA Do Q`);
+  const metaTop = top + Math.max(5.65, logoHeight) + metaGap;
+  const hasSymbol = compact || Boolean(material.symbol);
+  const symbol = compact ? "±" : material.symbol;
+  const leftMeta = (width - 5) * 17 / 29;
+  const duration = durationLabel(material.minutes);
+  metaBox(hasSymbol ? [tr(material.heading), symbol, duration] : [tr(material.heading), duration],
+    hasSymbol ? [5, 1, 2.5] : [6, 2.5], left, leftMeta, metaTop);
+  metaBox([tr(includeKey ? "Kunci Jawaban" : "Soal Resmi"), categoryLabel()],
+    [1, 1], left + leftMeta + 5, width - leftMeta - 5, metaTop);
+
+  let cursor = metaTop + 8.4;
+  if (compact || symbol === "±") {
+    for (let index = 0; index < questions.length; index += 10) {
+      cursor = drawVerticalGroup(questions.slice(index, index + 10), index + 1, cursor,
+        material.currency, material.alignedAnswers) + (compact ? 1.7 : 3.4);
+    }
+  } else if (!hasSymbol) {
+    cursor = sectionTitle(tr("PS Tambah Kurang"), "±", left, cursor);
+    cursor = drawVerticalGroup(questions.addition, 1, cursor, material.currency) + 2.2;
+    drawPairColumn(questions.multiplication, 1, "×", left, cursor, tr("PS Kali"));
+    drawPairColumn(questions.division, 1, "÷", edge - pairWidth, cursor, tr("PS Bagi"));
+  } else {
+    cursor += 6;
+    drawPairColumn(questions.slice(0, 15), 1, symbol, left, cursor);
+    drawPairColumn(questions.slice(15), 16, symbol, edge - pairWidth, cursor);
+  }
+
+  const footerStyle = { size: 6.8, bold: false };
+  text("© " + activeYear + " PT IMA GLOBAL LINK", 24.7, 297 - footer - 1, footerStyle);
+  text(eventTitle(), 87, 297 - footer - 1, { ...footerStyle, align: "center", maxWidth: 54 });
+  const code = documentCode(material);
+  if (code) text(code, 189, 297 - footer - 1, { ...footerStyle, align: "right", maxWidth: 72 });
+
+  return commands.join("\n");
+}
+
+function createPacketPdf(includeKey) {
+  const width = (210 * 72 / 25.4).toFixed(3);
+  const height = (297 * 72 / 25.4).toFixed(3);
+  const pdfLogo = customLogo ?? defaultPdfLogo;
+  const jpeg = atob(pdfLogo.data);
+  const pages = materials.map((_, index) => {
+    const page = 6 + index * 2;
+    const stream = drawWorksheet(getMaterial(index), includeKey);
+    return {
+      ref: page + " 0 R",
+      page: `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${height}] /Contents ${page + 1} 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /IMA 5 0 R >> >> >>`,
+      stream: `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+    };
+  });
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    `<< /Type /Pages /Count ${pages.length} /Kids [${pages.map(page => page.ref).join(" ")}] >>`,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+    `<< /Type /XObject /Subtype /Image /Width ${pdfLogo.width} /Height ${pdfLogo.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n${jpeg}\nendstream`,
+    ...pages.flatMap(page => [page.page, page.stream]),
+  ];
+  let file = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
+  const offsets = objects.map((object, index) => {
+    const offset = file.length;
+    file += `${index + 1} 0 obj\n${object}\nendobj\n`;
+    return String(offset).padStart(10, "0") + " 00000 n \n";
+  });
+  const xref = file.length;
+  file += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.join("")}`
+    + `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return Uint8Array.from(file, byte => byte.charCodeAt(0));
+}
+
+// Write a ZIP with stored entries so that the archive also works offline.
+function makeArchive(entries) {
+  const encoder = new TextEncoder();
+  const chunks = [];
+  const directory = [];
+  const header = size => new DataView(new ArrayBuffer(size));
+  let offset = 0;
+  let directorySize = 0;
+  for (const [name, contents] of entries) {
+    const filename = encoder.encode(name);
+    let crc = -1;
+    for (const byte of contents) {
+      crc ^= byte;
+      for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    const local = header(30);
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true);
+    local.setUint16(12, 33, true);
+    local.setUint32(14, ~crc, true);
+    local.setUint32(18, contents.length, true);
+    local.setUint32(22, contents.length, true);
+    local.setUint16(26, filename.length, true);
+    const central = header(46);
+    central.setUint32(0, 0x02014b50, true);
+    central.setUint16(4, 20, true);
+    new Uint8Array(central.buffer).set(new Uint8Array(local.buffer).subarray(4, 30), 6);
+    central.setUint32(42, offset, true);
+    chunks.push(local.buffer, filename, contents);
+    directory.push(central.buffer, filename);
+    offset += 30 + filename.length + contents.length;
+    directorySize += 46 + filename.length;
+  }
+  const end = header(22);
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, entries.length, true);
+  end.setUint16(10, entries.length, true);
+  end.setUint32(12, directorySize, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...chunks, ...directory, end.buffer], { type: "application/zip" });
+}
+
+const translations = {
+  "Generator Soal Resmi IMARIA": "IMARIA Official Exam Generator",
+  "Nama Event": "Event Name", "Tahun Lomba": "Competition Year", "Bahasa": "Language",
+  "Pilih Materi": "Choose Subject", "Unduh Soal Resmi": "Download Exam",
+  "Unduh Kunci Jawaban": "Download Answer Key", "Cetak Materi Ini": "Print This Subject",
+  "Kembali ke Halaman Utama": "Back to Home", "PDF dan cetak": "PDF and printing",
+  "Konfirmasi & Unduh Arsip": "Confirm & Download Archive", "Ganti Logo": "Change Logo",
+  "Gunakan Logo Bawaan": "Use Default Logo", "Logo IMARIA": "IMARIA Logo",
+  "Kategori": "Category", "Soal Resmi": "Official Exam", "Kunci Jawaban": "Answer Key",
+  "Kunci Jawaban Resmi": "Official Answer Key", "JAWAB": "ANSWER", "KUNCI": "KEY",
+  "Perhitungan Sempoa": "Abacus Arithmetic", "Perhitungan Mental": "Mental Arithmetic",
+  "PS Tambah Kurang": "Abacus Addition & Subtraction", "PS Perkalian": "Abacus Multiplication",
+  "PS Pembagian": "Abacus Division", "MA Tambah Kurang": "Mental Addition & Subtraction",
+  "MA Perkalian": "Mental Multiplication", "MA Pembagian": "Mental Division",
+  "PS Kali": "Abacus Multiplication", "PS Bagi": "Abacus Division", "Ekstra": "Extra",
+  "30 soal per materi · A4": "30 questions per subject · A4", "Tujuh materi · A4": "Seven subjects · A4",
+  "Ruang koreksi": "Marking space", "Masukkan nama event.": "Enter the event name.",
+  "Nama event harus 1–64 karakter yang dapat dicetak dengan huruf Latin.": "Enter an event name of 1–64 printable Latin characters.",
+  "Masukkan tahun lomba dari 2027 sampai 9999.": "Enter a competition year from 2027 to 9999.",
+  "Menyiapkan paket soal…": "Preparing the exam package…",
+  "Paket belum berhasil dibuka. Silakan coba lagi.": "Could not open the exam package. Please try again.",
+  "PDF belum berhasil dibuat. Silakan coba unduh lagi.": "Could not create the PDF. Please try downloading it again.",
+  "Arsip belum berhasil dibuat. Silakan coba lagi.": "Could not create the archive. Please try again.",
+  "Arsip diunduh. Simpan ZIP ini di folder Google Drive khusus panitia.": "Archive downloaded. Save this ZIP to the committee's restricted Google Drive folder.",
+  "Logo belum berhasil dimuat. Pilih gambar PNG atau JPG.": "Could not load the logo. Choose a PNG or JPG image.",
+};
+const eventInput = document.querySelector("#event");
+const archiveButton = document.querySelector("#archive");
+const logoInput = document.querySelector("#logo");
+const changeLogo = document.querySelector("#logo-change");
+const resetLogo = document.querySelector("#logo-reset");
+const defaultEvent = "IMARIA Nasional";
+let activeEvent = defaultEvent;
+let activeEventKey = "";
+let language = "id";
+let openTimer;
+let currentStatus = "";
+
+const tr = label => language === "en" ? translations[label] ?? label : label;
+const escapeHtml = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const nameEntered = () => eventInput.value.normalize("NFC").trim().replace(/\s+/g, " ");
+const eventKey = name => name.toLowerCase();
+const eventTitle = () => activeEvent + " " + activeYear;
+const categoryLabel = () => tr("Kategori") + " " + pdfCategory;
+const materialLabel = material => tr(material.name);
+const durationLabel = minutes => language === "en"
+  ? minutes + (minutes === 1 ? " Minute" : " Minutes") : minutes + " Menit";
+
+function rangeLabel(start, end, answers = false) {
+  if (language === "en") return (answers ? "Answers " : "Questions ") + start + " to " + end;
+  return (answers ? "Jawaban nomor " : "Soal ") + start + " sampai " + end;
+}
+
+function seedFor(name) {
+  if (name === eventKey(defaultEvent)) return 0;
+  let hash = 0x811c9dc5;
+  for (const char of name) hash = Math.imul(hash ^ char.codePointAt(0), 0x01000193);
+  return hash || 1;
+}
+
+function eventCode() {
+  if (activeEventKey === eventKey(defaultEvent)) return "NAS";
+  const plain = activeEventKey.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const slug = plain.toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const id = (seedFor(activeEventKey) >>> 0).toString(36).toUpperCase();
+  return (slug.slice(0, 16).replace(/-$/, "") || "EVENT") + "-" + id;
+}
+
+function documentCode(material) {
+  return `IMA/${activeEvent}/${activeYear}/${material.code}`;
+}
+
+function updateControls(available, message = "") {
+  printButton.disabled = !available;
+  downloadQuestionsButton.disabled = !available;
+  downloadKeyButton.disabled = !available;
+  archiveButton.disabled = !available;
+  document.body.classList.toggle("print-ready", available);
+  currentStatus = message;
+  status.textContent = tr(message);
+}
+
+function renderCurrent() {
+  if (activePack && nameEntered() === activeEvent && yearInput.valueAsNumber === activeYear) {
+    render(Number(materialPicker.value));
+  }
+}
+
+function openEvent() {
+  clearTimeout(openTimer);
+  const event = nameEntered();
+  const year = yearInput.valueAsNumber;
+  const key = eventKey(event);
+  const validMessage = !event ? "Masukkan nama event."
+    : !/^[\x20-\x7e\xa1-\xff]{1,64}$/.test(event) ? "Nama event harus 1–64 karakter yang dapat dicetak dengan huruf Latin."
+    : !Number.isInteger(year) || year < 2027 || year > 9999 ? "Masukkan tahun lomba dari 2027 sampai 9999." : "";
+  if (validMessage) {
+    paper.innerHTML = "";
+    updateControls(false, validMessage);
+    return;
+  }
+  try {
+    if (!activePack || year !== activeYear || key !== activeEventKey) {
+      activePack = generateAnnualPack(year, seedFor(key));
+    }
+    activeEvent = event;
+    activeEventKey = key;
+    activeYear = year;
+    renderCurrent();
+    const back = document.querySelector("#category-back");
+    if (back) back.href = "index.html#" + new URLSearchParams({ lang: language, event, year });
+    updateControls(true);
+  } catch {
+    activePack = undefined;
+    paper.innerHTML = "";
+    updateControls(false, "Paket belum berhasil dibuka. Silakan coba lagi.");
+  }
+}
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  const title = tr("Generator Soal Resmi IMARIA") + " " + categoryLabel();
+  document.title = title;
+  document.querySelector("#generator-title").textContent = title;
+  document.querySelectorAll("[data-translate]").forEach(element => {
+    element.textContent = tr(element.dataset.translate);
+  });
+  document.querySelector("#pdf-actions").setAttribute("aria-label", tr("PDF dan cetak"));
+  const materialIndex = materialPicker.value || "0";
+  materialPicker.innerHTML = materials.map((material, index) =>
+    `<option value="${index}">${escapeHtml(materialLabel(material))}</option>`
+  ).join("");
+  materialPicker.value = materialIndex;
+  const back = document.querySelector("#category-back");
+  if (back) back.href = "index.html#" + new URLSearchParams({ lang: language, event: nameEntered(), year: yearInput.value });
+  status.textContent = tr(currentStatus);
+  renderCurrent();
+}
+
+function downloadBytes(bytes, filename, mime) {
+  const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function packageFilename() {
+  const category = language === "en" ? "Category" : "Kategori";
+  return `${eventCode()}_${activeYear}_${category}_${pdfCategory}_${language.toUpperCase()}`;
+}
+
+function pdfFilename(includeKey) {
+  const kind = includeKey
+    ? (language === "en" ? "Answer_Key" : "Kunci_Jawaban")
+    : (language === "en" ? "Official_Exam" : "Soal_Resmi");
+  return kind + "_" + packageFilename() + ".pdf";
+}
+
+function downloadPacket(includeKey) {
+  if (downloadQuestionsButton.disabled) return;
+  try {
+    downloadBytes(createPacketPdf(includeKey), pdfFilename(includeKey), "application/pdf");
+  } catch {
+    updateControls(true, "PDF belum berhasil dibuat. Silakan coba unduh lagi.");
+  }
+}
+
+function exportArchive() {
+  if (archiveButton.disabled) return;
+  const display = eventTitle() + " · " + categoryLabel();
+  const confirmed = window.confirm(language === "en"
+    ? `Confirm the archive for ${display}? It will contain the exam, answer key, and package data.`
+    : `Konfirmasi arsip untuk ${display}? Arsip berisi soal, kunci jawaban, dan data paket.`);
+  if (!confirmed) return;
+  try {
+    const details = {
+      schemaVersion: 1, event: activeEvent, year: activeYear, category: pdfCategory, language,
+      confirmedAt: new Date().toISOString(),
+      subjects: materials.map((material, index) => ({
+        code: documentCode(material), name: materialLabel(material), minutes: material.minutes,
+        questions: getMaterial(index).questions,
+      })),
+    };
+    downloadBytes(makeArchive([
+      [pdfFilename(false), createPacketPdf(false)],
+      [pdfFilename(true), createPacketPdf(true)],
+      ["package.json", new TextEncoder().encode(JSON.stringify(details, null, 2))],
+    ]), (language === "en" ? "Archive_" : "Arsip_") + packageFilename() + ".zip", "application/zip");
+    updateControls(true, "Arsip diunduh. Simpan ZIP ini di folder Google Drive khusus panitia.");
+  } catch {
+    updateControls(true, "Arsip belum berhasil dibuat. Silakan coba lagi.");
+  }
+}
+
+async function loadLogo() {
+  const file = logoInput.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    if (logoInput.files[0] !== file) return;
+    const canvas = document.createElement("canvas");
+    const scale = Math.min(1, 720 / Math.max(image.naturalWidth, image.naturalHeight));
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const preview = canvas.toDataURL("image/jpeg", .93);
+    customLogo = { width: canvas.width, height: canvas.height, data: preview.split(",")[1], preview };
+    resetLogo.hidden = false;
+    renderCurrent();
+    status.textContent = tr(currentStatus = "");
+  } catch {
+    status.textContent = tr(currentStatus = "Logo belum berhasil dimuat. Pilih gambar PNG atau JPG.");
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+for (const input of [eventInput, yearInput]) {
+  input.addEventListener("input", () => {
+    clearTimeout(openTimer);
+    updateControls(false, "Menyiapkan paket soal…");
+    openTimer = setTimeout(openEvent, 380);
+  });
+  input.addEventListener("change", openEvent);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") openEvent();
+  });
+}
+materialPicker.addEventListener("change", renderCurrent);
+changeLogo.addEventListener("click", () => logoInput.click());
+logoInput.addEventListener("change", loadLogo);
+resetLogo.addEventListener("click", () => {
+  logoInput.value = "";
+  customLogo = null;
+  resetLogo.hidden = true;
+  renderCurrent();
+});
+printButton.addEventListener("click", () => { if (!printButton.disabled) window.print(); });
+downloadQuestionsButton.addEventListener("click", () => downloadPacket(false));
+downloadKeyButton.addEventListener("click", () => downloadPacket(true));
+archiveButton.addEventListener("click", exportArchive);
+
+const initial = new URLSearchParams(location.hash.slice(1));
+language = initial.get("lang") === "en" ? "en" : "id";
+eventInput.value = initial.get("event") ?? defaultEvent;
+yearInput.value = initial.get("year") ?? String(Math.max(2027, new Date().getFullYear()));
+applyLanguage();
+openEvent();
+</script>
+</body>
+</html>
