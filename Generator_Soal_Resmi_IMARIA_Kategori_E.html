@@ -50,9 +50,11 @@
     position: relative; background: white; color: black;
     font-family: Arial, sans-serif;
   }
-  .paper-heading { display: flex; align-items: center; justify-content: space-between; }
+  .paper-heading { position: relative; display: flex; align-items: center; }
   .paper-heading h2 { margin: 0; padding-left: 1mm; font-size: 13pt; }
-  .paper-heading img { display: block; width: auto; height: auto; max-width: 22mm; max-height: 5.7mm; flex-shrink: 0; }
+  .paper-heading:has(img) { min-height: 5.65mm; }
+  .paper-heading:has(img) h2 { padding-right: 25mm; }
+  .paper-heading img { position: absolute; top: 0; right: 0; display: block; width: auto; height: auto; max-width: 22mm; max-height: 14mm; }
   .paper-meta {
     display: grid; grid-template-columns: 17fr 12fr; gap: 5mm;
     margin: 17mm 0 1.2mm; font-size: 8.5pt; font-weight: 700;
@@ -1614,11 +1616,11 @@ function drawWorksheet({ material, questions }, includeKey) {
   }
 
   const pdfLogo = customLogo;
-  const logoWidth = pdfLogo ? Math.min(22, 5.7 * pdfLogo.width / pdfLogo.height) : 0;
+  const logoWidth = pdfLogo ? Math.min(22, 14 * pdfLogo.width / pdfLogo.height) : 0;
   const logoHeight = pdfLogo ? logoWidth * pdfLogo.height / pdfLogo.width : 0;
   if (eventTitle()) text(eventTitle(), left + 1, top + 2.82, { size: 13, maxWidth: width - (pdfLogo ? 25 : 2) });
   if (pdfLogo) commands.push(`q ${x(logoWidth)} 0 0 ${x(logoHeight)} ${x(edge - logoWidth)} ${y(top + logoHeight)} cm /IMA Do Q`);
-  const metaTop = top + Math.max(5.65, logoHeight) + metaGap;
+  const metaTop = top + Math.max(5.65 + metaGap, logoHeight + 2);
   const hasSymbol = compact || Boolean(material.symbol);
   const symbol = compact ? "±" : material.symbol;
   const leftMeta = (width - 5) * 17 / 29;
@@ -1933,9 +1935,9 @@ archiveButton.addEventListener("click", exportArchive);
 const initial = new URLSearchParams(location.hash.slice(1));
 language = initial.get("lang") === "en" ? "en" : "id";
 const logoData = initial.get("logo") ?? "";
-const logoSize = /^(\d{1,3})x(\d{1,3})$/.exec(initial.get("logoSize") ?? "");
-if (logoSize && Number(logoSize[1]) > 0 && Number(logoSize[2]) > 0
-    && /^[A-Za-z0-9+/]{1,250000}={0,2}$/.test(logoData)) {
+const logoSize = /^([1-9]\d{0,3})x([1-9]\d{0,3})$/.exec(initial.get("logoSize") ?? "");
+if (logoSize && Number(logoSize[1]) <= 1200 && Number(logoSize[2]) <= 1200
+    && /^[A-Za-z0-9+/]{1,600000}={0,2}$/.test(logoData)) {
   customLogo = { width: Number(logoSize[1]), height: Number(logoSize[2]), data: logoData };
 }
 applyLanguage();
